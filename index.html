@@ -1,0 +1,1625 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الدراسة الفنية والتشغيلية | FLOW Fulfillment Center – المدينة الغذائية بعنيزة | شركة طرائق</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <style>
+    :root {
+      --bg: #ffffff; --ink: #1a1a1a; --gray: #58585a; --text-muted: #737373;
+      --border: #e3e3e3; --soft: #f6f6f6; --accent: #EE6A2C; --accent-soft: #fdf0e9;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif; font-weight: 400; background: var(--bg); color: var(--ink); line-height: 1.75; }
+    strong { font-weight: 600; }
+    mark { background: var(--accent-soft); color: var(--accent); padding: 0 4px; }
+
+    .topbar { position: sticky; top: 0; z-index: 100; background: rgba(255,255,255,0.96); border-bottom: 1px solid var(--border); }
+    .topbar-inner { max-width: 1240px; margin: 0 auto; padding: 10px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .brand-logo { width: 84px; height: auto; display: block; }
+    .brand h1 { font-size: 15px; font-weight: 600; line-height: 1.3; }
+    .brand small { color: var(--text-muted); font-size: 13px; display: block; }
+    .nav-pills { display: flex; gap: 2px 18px; flex-wrap: wrap; }
+    .nav-btn { background: none; border: 0; border-bottom: 2px solid transparent; color: var(--text-muted); padding: 8px 0; font: 500 14px 'Cairo', sans-serif; cursor: pointer; min-height: 40px; }
+    .nav-btn:hover { color: var(--ink); }
+    .nav-btn.active { color: var(--ink); border-bottom-color: var(--accent); }
+    .top-actions { display: flex; align-items: center; gap: 8px; }
+    .search-input { background: var(--bg); border: 1px solid var(--border); color: var(--ink); padding: 8px 12px; font: 400 16px 'Cairo', sans-serif; width: 200px; outline: none; }
+    .search-input:focus { border-color: var(--ink); }
+    .btn { background: var(--bg); color: var(--ink); border: 1px solid var(--border); padding: 8px 14px; font: 500 14px 'Cairo', sans-serif; cursor: pointer; min-height: 40px; display: inline-flex; align-items: center; white-space: nowrap; }
+    .btn:hover { border-color: var(--ink); }
+    .btn-primary { background: var(--ink); border-color: var(--ink); color: #fff; }
+    .btn-primary:hover { background: var(--accent); border-color: var(--accent); }
+    button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    .container { max-width: 1240px; margin: 0 auto; padding: 40px 20px 72px; }
+
+    .hero { display: grid; grid-template-columns: minmax(0,1.6fr) minmax(0,1fr); gap: 48px; align-items: end; padding-bottom: 36px; margin-bottom: 36px; border-bottom: 1px solid var(--border); }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-bottom: 16px; }
+    .badge { display: inline-block; font-size: 13px; font-weight: 500; color: var(--text-muted); }
+    .badge.orange, .badge.warn { color: var(--accent); }
+    .badge.ok { color: var(--ink); }
+    .badge.danger { color: var(--ink); font-weight: 600; }
+    .hero h2 { font-size: clamp(30px, 4vw, 46px); font-weight: 600; line-height: 1.25; margin-bottom: 14px; }
+    .hero p { color: var(--gray); font-size: 17px; max-width: 62ch; }
+    .hero-meta { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 0 20px; font-size: 14px; }
+    .meta-item { padding: 10px 0; border-top: 1px solid var(--border); }
+    .meta-item span { display: block; color: var(--text-muted); font-size: 13px; }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0 24px; margin-bottom: 56px; }
+    .kpi { padding: 14px 0 18px; border-top: 1px solid var(--ink); }
+    .kpi-label { font-size: 13px; color: var(--text-muted); }
+    .kpi-val { font-size: 34px; font-weight: 300; line-height: 1.3; }
+    .kpi-sub { font-size: 13px; color: var(--text-muted); }
+
+    .tab-section { display: none; }
+    .tab-section.active { display: block; }
+    .section-head { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+    .section-head h3 { font-size: 26px; font-weight: 600; line-height: 1.35; }
+    .section-head p { font-size: 15px; color: var(--text-muted); margin-top: 4px; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 40px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 32px; }
+    .card { padding-top: 16px; border-top: 1px solid var(--border); margin-bottom: 8px; }
+    .card h4 { font-size: 17px; font-weight: 600; margin-bottom: 8px; }
+    .card p, .card li { font-size: 15px; color: var(--gray); }
+    .card ul { padding-right: 18px; }
+    .card li { margin-bottom: 6px; }
+    .card li::marker { color: var(--accent); }
+
+    .mm-toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+    .mm-tabs { display: flex; gap: 4px 18px; flex-wrap: wrap; }
+    .mm-tab { background: none; border: 0; border-bottom: 2px solid transparent; color: var(--text-muted); padding: 6px 0; font: 500 14px 'Cairo', sans-serif; cursor: pointer; min-height: 40px; }
+    .mm-tab:hover { color: var(--ink); }
+    .mm-tab.active { color: var(--ink); border-bottom-color: var(--accent); }
+    .mm-layout { display: grid; grid-template-columns: minmax(0,1fr) 320px; gap: 32px; align-items: start; }
+    .mm-stage { background: var(--soft); overflow: auto; position: relative; min-height: 520px; padding: 16px; }
+    .mm-svg-wrap { transform-origin: top center; transition: transform .2s ease; min-width: 820px; }
+    .mm-detail { border-top: 2px solid var(--accent); padding-top: 14px; position: sticky; top: 90px; }
+    .mm-detail h4 { font-size: 18px; font-weight: 600; margin-bottom: 6px; }
+    .mm-detail .tag { display: inline-block; font-size: 13px; color: var(--accent); margin-bottom: 6px; }
+    .mm-detail p { color: var(--gray); font-size: 15px; }
+    .mm-detail ul { list-style: none; margin-top: 12px; }
+    .mm-detail li { font-size: 14px; color: var(--gray); padding: 7px 0; border-top: 1px solid var(--border); }
+
+    .mm-node { cursor: pointer; }
+    .mm-node text { font-family: 'Cairo', sans-serif; pointer-events: none; user-select: none; }
+    .mm-node:hover rect { stroke: var(--accent); }
+    .mm-node.selected rect { stroke: var(--accent); }
+    #mmSvgWrap .mm-node.selected rect { stroke-width: 2; }
+    #blockLayoutSvg .mm-node.selected rect { fill: var(--accent-soft); stroke-width: .8; }
+
+    .flow-track { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 24px; margin-bottom: 32px; }
+    .flow-step { border-top: 1px solid var(--ink); padding-top: 12px; }
+    .flow-step .step-num { font-size: 13px; color: var(--text-muted); margin-bottom: 2px; }
+    .flow-step h5 { font-size: 16px; font-weight: 600; margin-bottom: 4px; }
+    .flow-step p { font-size: 14px; color: var(--gray); }
+
+    .area-bar { display: flex; gap: 2px; height: 10px; margin: 16px 0 18px; }
+    .area-seg { height: 100%; }
+    .area-legend { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0 24px; }
+    .legend-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 0; border-top: 1px solid var(--border); font-size: 14px; }
+    .legend-dot { width: 10px; height: 10px; flex-shrink: 0; }
+
+    .table-wrap { overflow-x: auto; }
+    .gantt, table.data-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .gantt th, .gantt td, .data-table th, .data-table td { border-bottom: 1px solid var(--border); padding: 11px 10px; text-align: right; vertical-align: top; }
+    .gantt th, .data-table th { border-bottom: 1px solid var(--ink); color: var(--text-muted); font-weight: 500; font-size: 13px; }
+    .gantt td:first-child, .data-table td:first-child { padding-right: 0; }
+    .gantt-bar-wrap { background: var(--soft); height: 8px; position: relative; min-width: 180px; margin-top: 8px; }
+    .gantt-bar { position: absolute; top: 0; bottom: 0; background: var(--accent); }
+    .gantt td:nth-child(3) { white-space: nowrap; }
+    .nw { white-space: nowrap; }
+    .cred-block { margin-bottom: 36px; }
+    .card .cred-note { font-size: 13px; color: var(--text-muted); margin-top: 10px; }
+    .raci td:not(:first-child), .raci th:not(:first-child) { text-align: center; }
+
+    .filter-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
+    .chip { background: var(--bg); border: 1px solid var(--border); color: var(--text-muted); padding: 5px 12px; font: 500 13px 'Cairo', sans-serif; cursor: pointer; min-height: 36px; }
+    .chip:hover { border-color: var(--ink); color: var(--ink); }
+    .chip.active { background: var(--ink); border-color: var(--ink); color: #fff; }
+
+    .callout { border-right: 2px solid var(--accent); padding: 4px 16px; font-size: 15px; color: var(--gray); margin-bottom: 28px; max-width: 980px; }
+    .callout strong { color: var(--ink); }
+
+    .search-banner { display: none; border: 1px solid var(--border); padding: 10px 14px; margin-bottom: 20px; font-size: 14px; justify-content: space-between; align-items: center; }
+    .search-banner.show { display: flex; }
+
+    footer { border-top: 1px solid var(--border); margin-top: 56px; padding-top: 16px; color: var(--text-muted); font-size: 13px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+
+    .leaflet-container { font-family: 'Cairo', sans-serif; }
+
+    @media (max-width: 980px) {
+      .hero, .mm-layout, .grid-2, .grid-3, .flow-track { grid-template-columns: minmax(0,1fr); }
+      .hero { gap: 24px; }
+      .mm-detail { position: static; }
+    }
+    @media (max-width: 600px) {
+      .search-input { width: 100%; }
+      .topbar { position: static; }
+      .top-actions { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .mm-svg-wrap { transition: none; } }
+    @media print {
+      .topbar, .mm-toolbar, .filter-row, .search-banner { display: none !important; }
+      .tab-section { display: block !important; break-inside: avoid; margin-bottom: 32px; }
+      #tab-credentials { break-before: page; break-inside: auto; }
+      #tab-credentials .cred-block { break-inside: auto; }
+      #tab-credentials h4 { break-after: avoid; }
+      #tab-credentials thead { display: table-header-group; }
+      #tab-credentials tr { break-inside: avoid; }
+      #tab-credentials .table-wrap { overflow: visible; }
+      #tab-credentials .data-table { font-size: 11px; }
+      #tab-credentials .data-table th, #tab-credentials .data-table td { padding: 6px 6px; }
+      #tab-credentials .kpi-val { font-size: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <img class="brand-logo" src="data:image/png;base64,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" alt="طرائق للاستشارات الهندسية" width="84" height="46" />
+        <div>
+          <h1>شركة طرائق للاستشارات الهندسية</h1>
+          <small>الدراسة الفنية والتشغيلية | FLOW Fulfillment Center – المدينة الغذائية (عنيزة)</small>
+        </div>
+      </div>
+
+      <nav class="nav-pills" id="mainNav">
+        <button class="nav-btn active" data-tab="site">التصور المبدئي على الأرض</button>
+        <button class="nav-btn" data-tab="overview">الملخص التنفيذي</button>
+        <button class="nav-btn" data-tab="mindmaps">الخرائط الذهنية</button>
+        <button class="nav-btn" data-tab="components">الأنشطة والتدفق</button>
+        <button class="nav-btn" data-tab="schedule">الجدول والخارطة</button>
+        <button class="nav-btn" data-tab="taraiq">قدرات طرائق والفريق</button>
+        <button class="nav-btn" data-tab="credentials">الكادر والإمكانات والشهادات</button>
+        <button class="nav-btn" data-tab="contract">الحوكمة والتعاقد</button>
+      </nav>
+
+      <div class="top-actions">
+        <input type="search" id="globalSearch" class="search-input" placeholder="بحث سريع في الدراسة..." />
+        <button class="btn btn-primary" onclick="window.print()">طباعة / PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="searchBanner" class="search-banner">
+      <span id="searchSummary"></span>
+      <button class="btn" id="clearSearchBtn">مسح البحث</button>
+    </div>
+
+    <!-- Hero -->
+    <section class="hero">
+      <div>
+        <div class="badge-row">
+          <span class="badge orange">RFP: FLOW-FC-RFP-001</span>
+          <span class="badge ok">دراسة تشغيلية وتصميم وظيفي فقط</span>
+          <span class="badge warn">تسليم العرض: الاثنين 21 ديسمبر 2026 – 3:00م</span>
+        </div>
+        <h2>مركز الوفاء والتوزيع الغذائي — FLOW Fulfillment Center (أرزاق)</h2>
+        <p>
+          ملخص تنفيذي وتقني تفاعلي مُطبَّق على منهجية <strong>شركة طرائق للاستشارات الهندسية</strong> لإعداد الدراسة التشغيلية
+          والتصميم الوظيفي التفصيلي لمركز لوجستي وغذائي متكامل في <strong>المدينة الغذائية بعنيزة</strong>،
+          يخدم قنوات الجملة (B2B) والمستهلك (B2C) ويمهّد مباشرة لطرح حزمة RFP للمكاتب الهندسية.
+        </p>
+      </div>
+      <div class="hero-meta">
+        <div class="meta-item"><span>الجهة المتعاقدة</span><strong>مجموعة السليمان (ASG)</strong></div>
+        <div class="meta-item"><span>الموقع والحالة</span><strong>المدينة الغذائية – عنيزة (أرض فضاء)</strong></div>
+        <div class="meta-item"><span>نموذج التشغيل</span><strong>ذاتي عبر مجموعة السليمان</strong></div>
+        <div class="meta-item"><span>مسؤول المنافسة (طرائق)</span><strong>م. محمد عبدالمنصف (0597366218)</strong></div>
+        <div class="meta-item"><span>جهة المشتريات</span><strong>أ. نغم عقاد | أ. يسرى الهادي</strong></div>
+        <div class="meta-item"><span>المخرجات الهندسية</span><strong>مخطط كتلي تفصيلي DWG + RFP</strong></div>
+      </div>
+    </section>
+
+    <!-- KPI Strip -->
+    <section class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-label">المساحة الإجمالية للأرض</div>
+        <div class="kpi-val">24,000 م²</div>
+        <div class="kpi-sub">أرض فضاء بالمدينة الغذائية</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">المساحة الإنشائية المستهدفة</div>
+        <div class="kpi-val">16,000 م²</div>
+        <div class="kpi-sub">6 أنشطة رئيسية + مرافق مساندة</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">مدة تنفيذ الدراسة</div>
+        <div class="kpi-val">60 يومًا</div>
+        <div class="kpi-sub">لا تشمل فترات المراجعة والاعتماد</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">التشغيل المستهدف للمركز</div>
+        <div class="kpi-val">14 شهرًا</div>
+        <div class="kpi-sub">سنة واحدة بعد انتهاء الدراسة</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">شروط الدفع المعتمدة</div>
+        <div class="kpi-val">50 / 30 / 20</div>
+        <div class="kpi-sub">مقدمة • بعد شهر • بعد الاستلام</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">صلاحية العرض (المُؤكدة)</div>
+        <div class="kpi-val">30 يومًا</div>
+        <div class="kpi-sub">مُحدَّثة برد الاستفسارات 17 ديسمبر</div>
+      </div>
+    </section>
+
+    <!-- TAB 0: CONCEPTUAL SITE LAYOUT ON REAL KML/DWG LAND -->
+    <section class="tab-section active" id="tab-site">
+      <div class="section-head">
+        <div>
+          <h3>التصور المبدئي على أرض المدينة الغذائية (من ملف الغذائيه.kml / DWG)</h3>
+          <p>إسقاط هندسي حقيقي بالمتر لحدود القطع الثلاث (349,030 م²) + خيارات تموضع قطعة الـ 24,000 م² + المخطط الكتلي التفصيلي (16,000 م² إنشائي)</p>
+        </div>
+        <button class="btn btn-primary" id="exportDxfBtn">تصدير المخطط الكتلي (DXF لأوتوكاد)</button>
+      </div>
+
+      <div class="callout">
+        <strong>قراءة هندسية للأرض المرفقة (`الغذائية.kml` / `المدينة الغذائية.dwg`):</strong>
+        تتكون أرض المدينة الغذائية من <strong>3 قطع رئيسية بإجمالي 349,030 م²</strong> (القطعة 1: 171,355 م² • القطعة 2: 47,067 م² • القطعة 3: 130,608 م²) تفصل بينها محاور طرق داخلية بعرض <strong>~25 مترًا</strong>. وبما أن مساحة مشروع FLOW هي <strong>24,000 م²</strong> (منها 16,000 م² إنشائية)، تم إعداد 3 بدائل تموضع على الأرض الحقيقية مع مخطط كتلي وظيفي متكامل.
+      </div>
+
+      <!-- Part 0: Live Google Satellite + Surrounding Streets & Google Earth Link -->
+      <div class="card" style="margin-bottom:20px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+          <div>
+            <h4>خريطة القمر الصناعي والشوارع المحيطة (ربط مباشر مع Google Earth)</h4>
+            <p>تعرض الشوارع الفعلية المحيطة بالمدينة الغذائية مع إسقاط حدود القطع الثلاث، الخيارات المقترحة، وتوزيع الـ 8 مناطق وظيفية على الإحداثيات الحقيقية.</p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <a class="btn btn-primary" style="text-decoration:none;" href="https://earth.google.com/web/@26.1122,44.0319,650a,1150d,35y,0h,42t,0r" target="_blank" rel="noopener">فتح في Google Earth Web</a>
+            <a class="btn" style="text-decoration:none;" href="https://www.google.com/maps/@26.1122,44.0319,17z" target="_blank" rel="noopener">فتح في Google Maps</a>
+            <a class="btn" style="text-decoration:none;" href="./FLOW_Fulfillment_Center_Concept.kml" download="FLOW_Fulfillment_Center_Concept.kml">تحميل ملف Google Earth (.kml)</a>
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <div class="filter-row" style="margin-bottom:0;" id="mapBaseTabs">
+            <button class="chip active" data-base="hybrid">قمر صناعي + أسماء الشوارع</button>
+            <button class="chip" data-base="roads">خريطة الشوارع فقط</button>
+            <button class="chip" data-base="sat">قمر صناعي صافي</button>
+            <button class="chip" data-base="osm">OpenStreetMap</button>
+          </div>
+          <div class="filter-row" style="margin-bottom:0;" id="mapLayerToggles">
+            <button class="chip active" data-mlayer="parcels">حدود القطع الثلاث</button>
+            <button class="chip active" data-mlayer="roads">المحاور الداخلية</button>
+            <button class="chip active" data-mlayer="zones">المناطق الوظيفية (8)</button>
+            <button class="chip active" data-mlayer="gates">بوابات B2B/B2C</button>
+          </div>
+        </div>
+
+        <div id="earthMap" style="height:460px; width:100%; border:1px solid var(--border); background:#f3f3f3; z-index:1;"></div>
+        <p style="font-size:12px; color:var(--text-muted); margin-top:8px;">
+          لفتح التصور ثلاثي الأبعاد داخل تطبيق <strong>Google Earth Pro</strong> أو <strong>Google Earth Web</strong> (Projects → Import KML)، حمّل ملف <code>FLOW_Fulfillment_Center_Concept.kml</code> أعلاه.
+        </p>
+      </div>
+
+      <!-- Part 1: Real KML Masterplan + Siting Options -->
+      <div class="mm-toolbar">
+        <div class="mm-tabs" id="sitingTabs">
+          <button class="mm-tab active" data-opt="A">الخيار أ (الموصى به): تقاطع المحاور – القطعة 1</button>
+          <button class="mm-tab" data-opt="B">الخيار ب: الواجهة الشرقية – القطعة 3</button>
+          <button class="mm-tab" data-opt="C">الخيار ج: الشريط الشمالي – القطعة 2</button>
+        </div>
+        <span class="badge orange">الإحداثيات: 26.112°N , 44.032°E | أبعاد الموقع: 936م × 488م</span>
+      </div>
+
+      <div class="mm-layout" style="margin-bottom:20px;">
+        <div class="mm-stage" style="min-height:420px; padding:12px;">
+          <svg id="kmlSvg" viewBox="-25 -25 990 545" width="100%" style="max-height:440px; display:block;" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <pattern id="grid50" width="50" height="50" patternUnits="userSpaceOnUse">
+                <path d="M 50 0 L 0 0 0 50" fill="none" stroke="#000000" stroke-opacity="0.05" stroke-width="1"/>
+              </pattern>
+            </defs>
+            <rect x="-25" y="-25" width="990" height="545" fill="url(#grid50)"/>
+
+            <!-- Outer Surrounding Perimeter Streets (Schematic Context) -->
+            <rect x="-22" y="-22" width="984" height="540" fill="none" stroke="#ececec" stroke-width="18"/>
+            <rect x="-22" y="-22" width="984" height="540" fill="none" stroke="#a0a0a0" stroke-width="1" stroke-dasharray="10,8"/>
+            <text x="468" y="-17" text-anchor="middle" fill="#737373" font-size="10.5" font-weight="700">الشوارع المحيطة شمالًا — محيط المدينة الغذائية (تظهر الأسماء الفعلية في خريطة القمر الصناعي أعلاه)</text>
+            <text x="468" y="514" text-anchor="middle" fill="#737373" font-size="10.5" font-weight="700">الشوارع المحيطة جنوبًا</text>
+            <text x="-17" y="250" text-anchor="middle" fill="#737373" font-size="10.5" font-weight="700" transform="rotate(-90 -17 250)">الطريق المحيط الغربي</text>
+            <text x="956" y="250" text-anchor="middle" fill="#737373" font-size="10.5" font-weight="700" transform="rotate(-90 956 250)">الطريق المحيط الشرقي</text>
+
+            <!-- Internal 25m Spine Roads Highlight -->
+            <rect x="18" y="124" width="520" height="29" fill="#e8e8e8" fill-opacity="0.85"/>
+            <rect x="534" y="68" width="28" height="422" fill="#e8e8e8" fill-opacity="0.85"/>
+            <text x="265" y="143" text-anchor="middle" fill="#737373" font-size="11" font-weight="700">محور طريق داخلي (عرض ~25 م)</text>
+            <text x="548" y="340" text-anchor="middle" fill="#737373" font-size="11" font-weight="700" transform="rotate(-90 548 340)">محور طريق داخلي شمال–جنوب (عرض ~25 م)</text>
+
+            <!-- Exact KML Parcels (Projected in Meters) -->
+            <polygon id="parcel1" points="118.2,482.2 108.8,481.7 99.6,480.5 90.4,478.5 81.5,475.9 72.7,472.5 64.3,468.5 56.2,463.8 48.5,458.6 41.2,452.7 34.4,446.3 28.1,439.4 22.4,432 17.2,424.2 12.7,416 8.9,407.4 5.7,398.7 3.2,389.6 1.4,380.5 0.3,371.2 0,361.8 0.4,352.5 16.3,155.9 21.7,151 529.9,156.9 534.8,161.9 530.9,464.7 530.7,483.3 525.6,488.3 515.2,488.1 118.2,482.2" fill="#f3f3f3" stroke="#a0a0a0" stroke-width="2"/>
+            <polygon id="parcel2" points="28.6,4.3 34,0 86,6.9 531.1,64.2 536,69.8 535.3,121.9 530.2,126.9 24.2,121 19.6,116 28.6,4.3" fill="#f3f3f3" stroke="#a0a0a0" stroke-width="2"/>
+            <polygon id="parcel3" points="565.6,488.5 609.3,488.1 653,487 696.6,485.3 740.2,482.9 783.8,479.9 827.4,476.3 868.3,472.6 875.9,471.5 883.4,469.6 890.6,467 897.6,463.6 904.1,459.6 910.2,454.9 915.8,449.6 920.8,443.8 925.2,437.5 928.9,430.8 931.9,423.7 934.2,416.3 935.7,408.8 936.4,401.1 936.4,393.4 935.5,385.8 933.9,378.3 893.9,229.9 890.3,218.3 886.1,207 881.1,195.9 875.4,185.2 869.1,174.9 862.1,165 854.5,155.6 846.3,146.6 837.6,138.2 828.3,130.4 818.6,123.2 808.4,116.6 797.8,110.7 786.9,105.5 775.6,101 764.1,97.2 752.4,94.1 740.5,91.8 716.7,88 686.3,83.9 611.9,74.6 570.9,69.3 565.9,73.7 564.9,152 560.9,465.1 560.7,483.5 565.6,488.5" fill="#f3f3f3" stroke="#a0a0a0" stroke-width="2"/>
+
+            <!-- Parcel Labels -->
+            <text x="165" y="345" text-anchor="middle" fill="#58585a" font-size="15" font-weight="800">القطعة 1 (الغربية الجنوبية)</text>
+            <text x="165" y="366" text-anchor="middle" fill="#737373" font-size="13">171,355 م² (535م × 337م)</text>
+
+            <text x="395" y="92" text-anchor="middle" fill="#58585a" font-size="14" font-weight="800">القطعة 2 (الشمالية)</text>
+            <text x="395" y="110" text-anchor="middle" fill="#737373" font-size="12">47,067 م²</text>
+
+            <text x="765" y="425" text-anchor="middle" fill="#58585a" font-size="15" font-weight="800">القطعة 3 (الشرقية)</text>
+            <text x="765" y="446" text-anchor="middle" fill="#737373" font-size="13">130,608 م² (376م × 419م)</text>
+
+            <!-- Active Proposed 24,000 m² Plot Overlay -->
+            <g id="proposedSiteOverlay"></g>
+
+            <!-- North Arrow & Scale Bar -->
+            <g transform="translate(895, 10)">
+              <circle cx="20" cy="20" r="18" fill="#ffffff" stroke="#EE6A2C" stroke-width="1.8"/>
+              <polygon points="20,6 26,24 20,20 14,24" fill="#EE6A2C"/>
+              <text x="20" y="35" text-anchor="middle" fill="#1a1a1a" font-size="10" font-weight="800">ش</text>
+            </g>
+            <g transform="translate(10, 505)">
+              <line x1="0" y1="0" x2="100" y2="0" stroke="#EE6A2C" stroke-width="3"/>
+              <line x1="0" y1="-5" x2="0" y2="5" stroke="#EE6A2C" stroke-width="2"/>
+              <line x1="100" y1="-5" x2="100" y2="5" stroke="#EE6A2C" stroke-width="2"/>
+              <text x="50" y="-6" text-anchor="middle" fill="#737373" font-size="11">100 متر (مقياس رسم حقيقي)</text>
+            </g>
+          </svg>
+        </div>
+
+        <aside class="mm-detail" id="sitingDetail">
+          <span class="tag" id="sitingTag">الخيار الموصى به</span>
+          <h4 id="sitingTitle">الركن الشمالي الشرقي – القطعة 1</h4>
+          <p id="sitingDesc"></p>
+          <ul id="sitingBullets"></ul>
+        </aside>
+      </div>
+
+      <!-- Part 2: True-to-Scale Conceptual Block Layout (200m x 120m = 24,000 m² | 160m x 100m = 16,000 m²) -->
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+          <div>
+            <h4>المخطط الكتلي الوظيفي المبدئي (200م × 120م = 24,000 م² | المبنى 160م × 100م = 16,000 م²)</h4>
+            <p>مقياس رسم حقيقي (1 وحدة = 1 متر) • انقر على أي منطقة لعرض تفاصيلها، أو فعّل/أخفِ طبقات الحركة والتبريد</p>
+          </div>
+          <div class="filter-row" style="margin-bottom:0;" id="layerToggles">
+            <button class="chip active" data-layer="b2b">مسار الشاحنات B2B</button>
+            <button class="chip active" data-layer="b2c">مسار الميل الأخير B2C</button>
+            <button class="chip active" data-layer="cold">تدفق سلسلة التبريد</button>
+            <button class="chip active" data-layer="dims">الأبعاد بالمتر</button>
+          </div>
+        </div>
+
+        <div class="mm-layout">
+          <div class="mm-stage" style="min-height:460px; padding:12px;">
+            <svg id="blockLayoutSvg" viewBox="-22 -24 244 162" width="100%" style="max-height:480px; display:block;" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <marker id="arrOrange" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+                  <path d="M0,0 L6,3 L0,6 Z" fill="#EE6A2C"/>
+                </marker>
+                <marker id="arrTeal" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+                  <path d="M0,0 L6,3 L0,6 Z" fill="#1a1a1a"/>
+                </marker>
+                <marker id="arrBlue" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+                  <path d="M0,0 L6,3 L0,6 Z" fill="#8a8a8a"/>
+                </marker>
+              </defs>
+
+              <!-- Surrounding Streets -->
+              <rect x="-20" y="-22" width="240" height="18" fill="#ececec"/>
+              <text x="100" y="-11" text-anchor="middle" fill="#58585a" font-size="4.8" font-weight="700">المحور الداخلي الشمالي (عرض 25 م) — بوابة B2B غربًا | بوابة B2C والميل الأخير شرقًا</text>
+              <rect x="204" y="-4" width="16" height="128" fill="#ececec"/>
+              <text x="212" y="60" text-anchor="middle" fill="#58585a" font-size="4.5" font-weight="700" transform="rotate(-90 212 60)">المحور الداخلي الشرقي (25 م)</text>
+
+              <!-- Plot Boundary 200m x 120m = 24,000 m² -->
+              <rect x="0" y="0" width="200" height="120" fill="#ffffff" stroke="#EE6A2C" stroke-width="0.5" stroke-dasharray="2,1.5"/>
+
+              <!-- Open Yards & Roads (8,000 m²) -->
+              <!-- West B2B Heavy Truck Apron: 32m x 112m -->
+              <rect x="0.8" y="0.8" width="31.2" height="118.4" fill="#f0f0f0"/>
+              <text x="16" y="56" text-anchor="middle" fill="#58585a" font-size="4.4" font-weight="700" transform="rotate(-90 16 56)">ساحة مناورة الشاحنات الثقيلة وأرصفة B2B (عمق 32 م)</text>
+              <!-- Gatehouse & Weighbridge -->
+              <rect x="4" y="2" width="12" height="5" rx="0.8" fill="#ffffff" stroke="#9a9a9a" stroke-width="0.5"/>
+              <text x="10" y="5.5" text-anchor="middle" fill="#1a1a1a" font-size="2.8" font-weight="700">بوابة وميزان</text>
+
+              <!-- North B2C & Pickup Strip: 168m x 12m -->
+              <rect x="32" y="0.8" width="167.2" height="11.2" fill="#f7f7f7"/>
+              <text x="115" y="7.5" text-anchor="middle" fill="#1a1a1a" font-size="4.1" font-weight="700">جبهة الميل الأخير (B2C) ومواقف الفانات ونقاط استلام العملاء (عمق 12 م)</text>
+
+              <!-- South Fire Road: 168m x 8m -->
+              <rect x="32" y="112" width="167.2" height="7.2" fill="#f3f3f3"/>
+              <text x="115" y="116.8" text-anchor="middle" fill="#737373" font-size="3.6">طريق طوارئ وحريق محيطي (عرض 8 م)</text>
+
+              <!-- East Service & Plant Strip: 8m x 100m -->
+              <rect x="192" y="12" width="7.2" height="100" fill="#f3f3f3"/>
+              <text x="195.8" y="62" text-anchor="middle" fill="#737373" font-size="3.4" transform="rotate(-90 195.8 62)">خدمات ومحطة تبريد (8 م)</text>
+
+              <!-- Loading Docks Indicators along West Wall (x=32) -->
+              <g fill="#EE6A2C" opacity="0.9">
+                <rect x="30.2" y="16" width="2" height="5"/><rect x="30.2" y="25" width="2" height="5"/>
+                <rect x="30.2" y="34" width="2" height="5"/><rect x="30.2" y="43" width="2" height="5"/>
+                <rect x="30.2" y="52" width="2" height="5"/><rect x="30.2" y="68" width="2" height="5"/>
+                <rect x="30.2" y="77" width="2" height="5"/><rect x="30.2" y="86" width="2" height="5"/>
+                <rect x="30.2" y="95" width="2" height="5"/>
+              </g>
+
+              <!-- Building Envelope 160m x 100m = 16,000 m² (x: 32..192, y: 12..112) -->
+              <g id="buildingZones"></g>
+
+              <!-- Flow Layers -->
+              <g id="layer-b2b">
+                <path d="M 10 -4 L 10 28 L 28 28" fill="none" stroke="#EE6A2C" stroke-width="1.1" marker-end="url(#arrOrange)"/>
+                <path d="M 28 84 L 18 84 L 18 -4" fill="none" stroke="#EE6A2C" stroke-width="1.1" stroke-dasharray="2.5,1.2" marker-end="url(#arrOrange)"/>
+              </g>
+              <g id="layer-b2c">
+                <path d="M 178 -4 L 178 12" fill="none" stroke="#1a1a1a" stroke-width="1.1" marker-end="url(#arrTeal)"/>
+                <path d="M 145 12 L 145 6 L 196 6 L 196 -4" fill="none" stroke="#1a1a1a" stroke-width="1.1" stroke-dasharray="2.5,1.2" marker-end="url(#arrTeal)"/>
+              </g>
+              <g id="layer-cold">
+                <path d="M 56 38 L 95 38" fill="none" stroke="#8a8a8a" stroke-width="1" marker-end="url(#arrBlue)"/>
+                <path d="M 122 52 L 122 86 L 82 86" fill="none" stroke="#8a8a8a" stroke-width="1" marker-end="url(#arrBlue)"/>
+                <path d="M 155 40 L 172 40" fill="none" stroke="#8a8a8a" stroke-width="1" marker-end="url(#arrBlue)"/>
+              </g>
+              <g id="layer-dims" fill="#EE6A2C" font-size="4.2" font-weight="700">
+                <text x="100" y="128" text-anchor="middle">إجمالي عرض القطعة: 200 م (32م ساحة B2B + 160م مبنى + 8م خدمات)</text>
+                <text x="-10" y="60" text-anchor="middle" transform="rotate(-90 -10 60)">عمق القطعة: 120 م (12م + 100م مبنى + 8م)</text>
+              </g>
+            </svg>
+          </div>
+
+          <aside class="mm-detail" id="zoneDetail">
+            <span class="tag" id="zTag">المخطط الكتلي (16,000 م²)</span>
+            <h4 id="zTitle">توزيع وظيفي متكامل</h4>
+            <p id="zDesc">انقر على أي كتلة داخل المبنى لعرض أبعادها بالمتر، مساحتها الدقيقة، وعلاقتها التشغيلية بسلسلة الإمداد.</p>
+            <ul id="zBullets">
+              <li>نسبة البناء: 66.7% (16,000 م² من أصل 24,000 م²).</li>
+              <li>نسبة الساحات والطرق: 33.3% (8,000 م²) مع فصل كامل بين B2B وB2C.</li>
+              <li>جميع الأبعاد أرقام صحيحة جاهزة للتحويل إلى AutoCAD DWG.</li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 1: OVERVIEW -->
+    <section class="tab-section" id="tab-overview">
+      <div class="section-head">
+        <div>
+          <h3>اختصار المطلوب ونطاق العمل المؤكد</h3>
+          <p>خلاصة قرارات الاستفسارات الرسمية (15 – 20 ديسمبر 2026) مع استبعاد كل ما لا يتعلق بالمشروع</p>
+        </div>
+      </div>
+
+      <div class="callout">
+        <strong>حدود النطاق الحاسمة (تأكيد 20 ديسمبر 2026):</strong> المطلوب هو
+        <strong>دراسة تشغيلية وتصميم وظيفي فقط</strong> (تقسيم مناطق وظيفية، مخطط كتلي تفصيلي بصيغة DWG، جدول مساحات، ومتطلبات أداء لإعداد RFP للمكاتب الهندسية لاحقًا) —
+        <strong>لا يشمل</strong> التصميم المعماري المبدئي (Concept Design) ولا الأعمال الإنشائية أو الإشراف الميداني.
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <h4>1) الأنشطة الستة الإلزامية (RFP أرزاق)</h4>
+          <ul>
+            <li>مصنع تعبئة وتغليف غذائي (تنظيف، فرز، تبخير، تعبئة للتمور والفواكه).</li>
+            <li>صالة خدمات قيمة مضافة (VAS).</li>
+            <li>ثلاجات تبريد وتجميد.</li>
+            <li>منصة تداول تمور وفواكه وخضروات.</li>
+            <li>دارك ستور (Dark Store) لخدمات الميل الأخير.</li>
+            <li>عبور سريع (Cross-Docking) وأنفاق تجميد (Blast Freezers).</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h4>2) المرافق المساندة والسوق المستهدف</h4>
+          <ul>
+            <li>مختبر جودة، نقاط استلام للعملاء، ومكاتب إدارية وتشغيلية.</li>
+            <li>خدمة الأنشطة المحيطة بالمدينة الغذائية (حراج التمور، السوق الصباحي، المرافق التخزينية) <strong>وعملاء من خارج المدينة الغذائية أيضًا</strong>.</li>
+            <li>تغطية قناتي <strong>B2B (الجملة)</strong> و<strong>B2C (المستهلك والتجارة الإلكترونية)</strong>.</li>
+            <li>الاستشاري مسؤول عن جمع وإنتاج بيانات السوق والمزادات والموسمية والموردين (لا توجد دراسة سابقة لدى العميل).</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h4>3) التزامات ميدانية ومخرجات حاسمة</h4>
+          <ul>
+            <li><strong>استشاري مقيم (1 على الأقل)</strong> متواجد مع فريق الإدارة بالمدينة الغذائية طوال مدة الدراسة (60 يومًا).</li>
+            <li>زيارات ميدانية لمشروعات مشابهة (Benchmarking) ولقاءات مباشرة مع التجار المعنيين من <strong>مختلف مناطق القصيم</strong>.</li>
+            <li>تسليم <strong>مخطط كتلي تفصيلي (DWG)</strong> جاهز لبناء RFP للمكاتب الهندسية لاحقًا.</li>
+            <li>صيغة التقديم للعرض: <strong>PDF + نسخ قابلة للتحرير (Word / Excel)</strong> للعرضين الفني والمالي.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: INTERACTIVE MIND MAPS -->
+    <section class="tab-section" id="tab-mindmaps">
+      <div class="section-head">
+        <div>
+          <h3>الخرائط الذهنية التفاعلية للمشروع</h3>
+          <p>انقر على أي عقدة لعرض تفاصيلها ومتطلباتها، واستخدم أزرار التبديل والتكبير لاستكشاف أبعاد الدراسة</p>
+        </div>
+      </div>
+
+      <div class="mm-toolbar">
+        <div class="mm-tabs" id="mmTabs">
+          <button class="mm-tab active" data-map="scope">1. خريطة النطاق والأنشطة</button>
+          <button class="mm-tab" data-map="method">2. خريطة المنهجية والمخرجات (60 يومًا)</button>
+          <button class="mm-tab" data-map="governance">3. خريطة الحوكمة والتعاقد</button>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <button class="btn" id="zoomInBtn">تكبير +</button>
+          <button class="btn" id="zoomOutBtn">تصغير -</button>
+          <button class="btn" id="zoomResetBtn">إعادة ضبط</button>
+        </div>
+      </div>
+
+      <div class="mm-layout">
+        <div class="mm-stage">
+          <div class="mm-svg-wrap" id="mmSvgWrap"></div>
+        </div>
+        <aside class="mm-detail" id="mmDetail">
+          <span class="tag" id="mmTag">اختر عقدة</span>
+          <h4 id="mmTitle">مركز FLOW Fulfillment Center</h4>
+          <p id="mmDesc">انقر على أي عقدة في الخريطة الذهنية لعرض التفصيل التشغيلي والاعتماد المرجعي من المراسلات.</p>
+          <ul id="mmBullets"></ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TAB 3: COMPONENTS & FLOW -->
+    <section class="tab-section" id="tab-components">
+      <div class="section-head">
+        <div>
+          <h3>مكونات المركز، تدفق العمليات، والتوزيع المساحي الاسترشادي</h3>
+          <p>تحويل الأنشطة الستة والمرافق المساندة إلى سلسلة عمليات متصلة داخل 16,000 م² (من أصل أرض 24,000 م²)</p>
+        </div>
+      </div>
+
+      <div class="flow-track">
+        <div class="flow-step">
+          <div class="step-num">01 | الاستقبال والفحص</div>
+          <h5>أرصفة استلام ومختبر جودة</h5>
+          <p>استلام شحنات حراج التمور، المزارع، والموردين؛ فحص الجودة والفرز الأولي والوزن.</p>
+        </div>
+        <div class="flow-step">
+          <div class="step-num">02 | المعالجة والإنتاج</div>
+          <h5>مصنع التعبئة + VAS</h5>
+          <p>تنظيف، فرز، تبخير، وتعبئة وتغليف غذائي + صالة خدمات القيمة المضافة للعملاء.</p>
+        </div>
+        <div class="flow-step">
+          <div class="step-num">03 | سلسلة التبريد</div>
+          <h5>أنفاق تجميد + ثلاجات</h5>
+          <p>تجميد سريع (Blast Freezing) وتخزين مبرد ومجمد بدرجات حرارة متعددة حسب المنتج.</p>
+        </div>
+        <div class="flow-step">
+          <div class="step-num">04 | التداول والوفاء</div>
+          <h5>منصة تداول + دارك ستور</h5>
+          <p>منصة تداول تمور وفواكه وخضروات + دارك ستور لتجهيز طلبات التجارة الإلكترونية والميل الأخير.</p>
+        </div>
+        <div class="flow-step">
+          <div class="step-num">05 | الشحن والتسليم</div>
+          <h5>عبور سريع + نقاط استلام</h5>
+          <p>ممر عبور سريع (Cross-Docking) لطلبات B2B ونقاط استلام مباشرة لعملاء B2C.</p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:16px;">
+        <h4>توزيع مساحي استرشادي أولي للمساحة الإنشائية (16,000 م²)</h4>
+        <p style="margin-bottom:6px;">
+          <span class="badge warn">تقدير استرشادي أولي</span>
+          تُعايَر النسب النهائية خلال الأسابيع الأربعة الأولى من الدراسة بناءً على بيانات السوق، أحجام الحراج، والموسمية، ومتطلبات المعدات.
+        </p>
+        <div class="area-bar" id="areaBar"></div>
+        <div class="area-legend" id="areaLegend"></div>
+      </div>
+
+      <div class="grid-3" id="activityCards"></div>
+    </section>
+
+    <!-- TAB 4: SCHEDULE & ROADMAP -->
+    <section class="tab-section" id="tab-schedule">
+      <div class="section-head">
+        <div>
+          <h3>الجدول الزمني للدراسة (60 يومًا) وخارطة التشغيل (14 شهرًا)</h3>
+          <p>مدة الدراسة 60 يومًا تقويميًا (لا تشمل فترات المراجعة والاعتماد)، تليها 12 شهرًا للتصميم الهندسي والتنفيذ حتى التشغيل</p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:16px;">
+        <h4>برنامج عمل الدراسة التشغيلية والتصميم الوظيفي (الأسابيع 1 – 9)</h4>
+        <div class="table-wrap" style="margin-top:10px;">
+          <table class="gantt">
+            <thead>
+              <tr>
+                <th>المرحلة</th>
+                <th>الأنشطة الرئيسية والمخرجات</th>
+                <th>المدة</th>
+                <th>التوزيع الزمني (60 يومًا)</th>
+                <th>المخرج والدفعة</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>م1: الانطلاق</strong></td>
+                <td>اجتماع البدء، تمركز الاستشاري المقيم، قائمة الجهات والتجار، أدلة المقابلات.</td>
+                <td>الأيام 1–7</td>
+                <td><div class="gantt-bar-wrap"><div class="gantt-bar" style="right:0%; width:11.7%;"></div></div></td>
+                <td>تقرير البدء • دفعة 50%</td>
+              </tr>
+              <tr>
+                <td><strong>م2: البيانات والعمل الميداني</strong></td>
+                <td>مقابلات تجار القصيم، رصد حراج التمور والسوق الصباحي، زيارات مشروعات مشابهة.</td>
+                <td>الأيام 5–28</td>
+                <td><div class="gantt-bar-wrap"><div class="gantt-bar" style="right:6.7%; width:40%;"></div></div></td>
+                <td>تقرير الوضع الراهن والسوق</td>
+              </tr>
+              <tr>
+                <td><strong>م3: الطلب والطاقات</strong></td>
+                <td>أحجام التداول B2B/B2C، الطاقة لكل نشاط، النموذج التشغيلي.</td>
+                <td>الأيام 21–38</td>
+                <td><div class="gantt-bar-wrap"><div class="gantt-bar" style="right:33.3%; width:30%;"></div></div></td>
+                <td>تقرير الطاقات • دفعة 30% (بعد شهر)</td>
+              </tr>
+              <tr>
+                <td><strong>م4: التصميم الوظيفي</strong></td>
+                <td>المناطق ومصفوفة التجاور، مسارات الحركة، بدائل المخطط الكتلي، DWG وجدول المساحات.</td>
+                <td>الأيام 33–52</td>
+                <td><div class="gantt-bar-wrap"><div class="gantt-bar" style="right:53.3%; width:33.3%;"></div></div></td>
+                <td>المخطط الكتلي DWG</td>
+              </tr>
+              <tr>
+                <td><strong>م5: متطلبات الأداء</strong></td>
+                <td>متطلبات الأداء لكل منطقة، خارطة التنفيذ نحو الشهر 14، التقرير النهائي.</td>
+                <td>الأيام 47–60</td>
+                <td><div class="gantt-bar-wrap"><div class="gantt-bar" style="right:76.7%; width:23.3%;"></div></div></td>
+                <td>التقرير النهائي • دفعة 20%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:24px;">
+        <h4>الذكاء الاصطناعي في كل مرحلة — تحت إشراف الخبير</h4>
+        <div class="flow-track" style="margin:12px 0 0;">
+          <div class="flow-step"><div class="step-num">م1</div><h5>الانطلاق</h5><p>صياغة أدلة المقابلات والاستبيانات من نص الطلب، ولوحة متابعة للبيانات.</p></div>
+          <div class="flow-step"><div class="step-num">م2</div><h5>البيانات</h5><p>تفريغ المقابلات وتلخيصها، قراءة سجلات التجار الورقية (OCR)، عدّ الشاحنات من الفيديو بإذن.</p></div>
+          <div class="flow-step"><div class="step-num">م3</div><h5>الطلب والطاقات</h5><p>تنبؤ بالطلب بسيناريوهات موسمية، وتصنيف العملاء، ومحاكاة سعات التبريد والأرصفة.</p></div>
+          <div class="flow-step"><div class="step-num">م4</div><h5>التصميم</h5><p>توليد بدائل كتلية متعددة، ومحاكاة العبور السريع والدارك ستور، واشتقاق جدول المساحات.</p></div>
+          <div class="flow-step"><div class="step-num">م5</div><h5>المتطلبات</h5><p>صياغة مسودات المتطلبات، وفحص الاتساق بين الطاقات والمساحات والمتطلبات.</p></div>
+        </div>
+        <p style="margin-top:12px;font-size:14px;">كل نتيجة يراجعها مختص قبل اعتمادها، وبيانات العميل والتجار تُعالج في أدوات مؤسسية خاصة فقط التزاماً باتفاقية السرية.</p>
+      </div>
+
+      <div class="card">
+        <h4>خارطة الطريق المتكاملة حتى التشغيل التجاري (14 شهرًا من بدء الدراسة)</h4>
+        <div class="flow-track" style="margin-top:12px; margin-bottom:0;">
+          <div class="flow-step">
+            <div class="step-num">الشهر 1 – 2</div>
+            <h5>الدراسة التشغيلية (طرائق)</h5>
+            <p>60 يومًا: بيانات السوق، التحجيم، التصميم الوظيفي، DWG، وحزمة RFP الهندسية.</p>
+          </div>
+          <div class="flow-step">
+            <div class="step-num">الشهر 3 – 5</div>
+            <h5>التصميم الهندسي والتراخيص</h5>
+            <p>طرح RFP للمكاتب الهندسية، إعداد المخططات المعمارية/الإنشائية/MEP واعتمادات بلدي وسفدا.</p>
+          </div>
+          <div class="flow-step">
+            <div class="step-num">الشهر 6 – 11</div>
+            <h5>التنفيذ والتوريد</h5>
+            <p>الأعمال الإنشائية، غرف التبريد والتجميد، أنفاق التجميد، وخطوط الفرز والتبخير والتعبئة.</p>
+          </div>
+          <div class="flow-step">
+            <div class="step-num">الشهر 12 – 13</div>
+            <h5>الاختبار والأنظمة (WMS)</h5>
+            <p>تجهيز الدارك ستور، أنظمة إدارة المستودعات، اختبارات التبريد، وتدريب فريق مجموعة السليمان.</p>
+          </div>
+          <div class="flow-step">
+            <div class="step-num">الشهر 14</div>
+            <h5>التشغيل التجاري (Go-Live)</h5>
+            <p>إطلاق عمليات B2B وB2C وخدمة المدينة الغذائية والعملاء الخارجيين.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: TARAIQ CAPABILITIES & PORTFOLIO -->
+    <section class="tab-section" id="tab-taraiq">
+      <div class="section-head">
+        <div>
+          <h3>ميزة شركة طرائق، فريق الدراسة، وسابقة الأعمال ذات الصلة فقط</h3>
+          <p>مقر طرائق الرئيسي في عنيزة (القصيم) يمنح ميزة تشغيلية مباشرة للتواجد اليومي بالمدينة الغذائية والتواصل مع تجار المنطقة</p>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:16px;">
+        <div class="card">
+          <h4>الهوية النظامية والاعتمادات</h4>
+          <ul>
+            <li><strong>الكيان القانوني:</strong> شركة طرائق للاستشارات الهندسية (شركة مهنية شخص واحد)، تأسست عام 1441هـ.</li>
+            <li><strong>المقر الرئيسي:</strong> عنيزة – القصيم (حي الهدا، طريق الأمير سلطان بن عبدالعزيز) + فرع الرياض.</li>
+            <li><strong>ترخيص الهيئة السعودية للمهندسين:</strong> رقم 5100000384 (عنيزة) ساري حتى 1449/08/16هـ، و5100100384 (الرياض).</li>
+            <li><strong>اعتماد وزارة البلديات والإسكان (المكاتب الهندسية):</strong> شهادة رقم 2026002411، تقييم فني 61.65، سارية حتى 23/04/2027م.</li>
+            <li><strong>تأهيل بلدي — أمانة منطقة القصيم:</strong> الفئة (أ) في الرخص الإنشائية والتجارية والإشراف، سارية حتى فبراير 2027م.</li>
+            <li><strong>أنظمة الإدارة:</strong> ISO 9001:2015 · ISO 14001:2015 · ISO 45001:2018.</li>
+            <li><strong>السجل التجاري:</strong> الرقم الموحد 7016733177 • س.ت 1128183726.</li>
+            <li><strong>جهات عمل معها المكتب:</strong> الوطنية للإسكان، مدن، وزارة الصحة، وزارة التعليم، جامعة القصيم، غرفة عنيزة.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h4>تشكيل فريق الدراسة التشغيلية والتصميم الوظيفي</h4>
+          <ul>
+            <li><strong>مدير المشروع ومسؤول المنافسة:</strong> م. محمد عبدالمنصف عبدالفتاح (المدير التنفيذي).</li>
+            <li><strong>المخطط الوظيفي:</strong> م. محمد محمود راضي — مهندس تخطيط، 12 سنة.</li>
+            <li><strong>المخطط الكتلي DWG وجدول المساحات:</strong> م. محمد محجوب علي — مهندس معماري، 6 سنوات، ومعه محمد عماد الميمان — رسام معماري، 3 سنوات.</li>
+            <li><strong>الدعم الهندسي لمتطلبات الأداء:</strong> م. رامي العزازي (مدني، 16 سنة)، م. يوسف الحربي (كهرباء، 9 سنوات)، م. عبدالرحمن الخرب (ميكانيكا، 10 سنوات).</li>
+            <li><strong>الاستشاري المقيم بالمدينة الغذائية:</strong> <mark>يُستكمل</mark></li>
+            <li><strong>خبراء متعاونون:</strong> لوجستيات وسلاسل إمداد، سلسلة باردة، تصنيع وتعبئة غذائية، تحليل بيانات وذكاء اصطناعي — <mark>يُستكمل</mark></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <h4>سابقة الأعمال ذات الصلة (المستودعات، المصانع، ومشاريع القصيم فقط)</h4>
+        <div class="table-wrap" style="margin-top:10px;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>المشروع</th>
+                <th>الجهة / الموقع</th>
+                <th>السنة والحالة</th>
+                <th>وجه الصلة بمركز FLOW بعنيزة</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>مصنع أعلاف الفليو — الشماسية</strong></td><td>مصنع عبدالعزيز الفليو للأعلاف</td><td>2025 · منتهٍ</td><td>تصميم وإشراف لخطوط إنتاج وتعبئة وتخزين صناعي في القصيم.</td></tr>
+              <tr><td><strong>مصنع بالمدينة الصناعية بالقصيم</strong></td><td>شركة الطريف الدولية للاستثمار</td><td>2026 · قيد العمل</td><td>منشأة صناعية بمتطلبات مدن وتدفق مواد.</td></tr>
+              <tr><td><strong>مصنع العجلان (القطعة 3)</strong></td><td>عبدالعزيز بن سعود العجلان</td><td>2026 · قيد العمل</td><td>مساحات صناعية وخدمات مساندة وأرصفة تحميل.</td></tr>
+              <tr><td><strong>مجمع ورش صناعية</strong></td><td>عبدالعزيز سعود العجلان</td><td>2024 · قيد العمل</td><td>وحدات صناعية متعددة وحركة مركبات خدمة.</td></tr>
+              <tr><td><strong>مجمعات مستودعات: تصميم 5 وإشراف 6</strong></td><td>الدبيبي، الخضيري، جديع الجديعي — القصيم</td><td>2024 · منتهٍ وقيد العمل</td><td>تخطيط مستودعات تجارية ولوجستية وتدفق شاحنات.</td></tr>
+              <tr><td><strong>كليات البترجي والمستشفى السعودي الألماني — عنيزة</strong></td><td>شركة كلية بيت البترجي</td><td>2025 · قيد العمل</td><td>مشروع كبير في عنيزة بمتطلبات تشغيلية معقدة.</td></tr>
+              <tr><td><strong>مستودع شركة المطاحن الأولى — بريدة</strong></td><td>شركة المطاحن الأولى</td><td>2025 · متعاقد، لم يبدأ</td><td>منشأة تخزين غذائي في القصيم.</td></tr>
+              <tr><td><strong>مستودعات حي المستودعات</strong></td><td>جمعية وقت الحوار</td><td>2025 · منتهٍ (شهادة إنجاز)</td><td>مستودعات متعددة الأنشطة وتدفق شاحنات.</td></tr>
+              <tr><td><strong>مخطط النرجس — 1,877,382 م²</strong></td><td>شركة أعمال الجود العقارية</td><td>2022 · منتهٍ</td><td>توزيع وظيفي للاستعمالات على مساحة واسعة.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB: STAFF, CAPABILITIES & CERTIFICATES (source: Taraiq company file, pp. 12–28 and 58–61) -->
+    <section class="tab-section" id="tab-credentials">
+      <div class="section-head">
+        <div>
+          <h3>الكادر الهندسي والإمكانات الفنية والشهادات</h3>
+          <p>منقولة من ملف شركة طرائق المعتمد (جدول فريق العمل، القدرات الفنية، الشهادات والتراخيص) ومُراجعة مقابل صور المستندات الأصلية</p>
+        </div>
+      </div>
+
+      <section class="kpi-grid" style="margin-bottom:40px;">
+        <div class="kpi"><div class="kpi-label">إجمالي الكادر</div><div class="kpi-val">17</div><div class="kpi-sub">موظفاً بالسجل</div></div>
+        <div class="kpi"><div class="kpi-label">مهندسون</div><div class="kpi-val">11</div><div class="kpi-sub">مدني، معماري، تخطيط، مساحة، كهرباء، ميكانيكا</div></div>
+        <div class="kpi"><div class="kpi-label">فنيون ورسامون</div><div class="kpi-val">3</div><div class="kpi-sub">مساحة، رسم معماري، مواقع مدنية</div></div>
+        <div class="kpi"><div class="kpi-label">تأهيل بلدي — القصيم</div><div class="kpi-val">الفئة أ</div><div class="kpi-sub">4 شهادات تأهيل سارية حتى 2027م</div></div>
+        <div class="kpi"><div class="kpi-label">أنظمة الإدارة</div><div class="kpi-val">ISO ×3</div><div class="kpi-sub">9001 · 14001 · 45001</div></div>
+      </section>
+
+      <div class="card cred-block">
+        <h4>أولاً: جدول الكادر الهندسي والفني والإداري</h4>
+        <div class="table-wrap" style="margin-top:10px;">
+          <table class="data-table cred-table">
+            <thead>
+              <tr><th>م</th><th>الاسم</th><th>الجنسية</th><th>المسمى الوظيفي</th><th>سنوات الخبرة</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td>احمد ماهر سيد احمد زرييح</td><td>مصري</td><td>مهندس مدني</td><td>10 سنوات</td></tr>
+              <tr><td>2</td><td>محمد محجوب على محمد خير</td><td>سوداني</td><td>مهندس معماري</td><td>6 سنوات</td></tr>
+              <tr><td>3</td><td>محمد عادل مصطفي تهامي</td><td>مصري</td><td>مهندس معماري</td><td>10 سنوات</td></tr>
+              <tr><td>4</td><td>مروان محمد موسى آدم</td><td>سوداني</td><td>مساح عام</td><td>10 سنوات</td></tr>
+              <tr><td>5</td><td>محمد عبدالرحمن بن عبدالعزيز الغرير</td><td>سعودي</td><td>مهندس مدني</td><td>2 سنة</td></tr>
+              <tr><td>6</td><td>محمد عماد عبدالعزيز الميمان</td><td>سعودي</td><td>رسام معماري</td><td>3 سنوات</td></tr>
+              <tr><td>7</td><td>رامي محمد العزازي حسين</td><td>مصري</td><td>مهندس مدني</td><td>16 سنة</td></tr>
+              <tr><td>8</td><td>وعد محمد عبدالله ابو معمر</td><td>فلسطينية</td><td>مهندسة معمارية</td><td>5 سنوات</td></tr>
+              <tr><td>9</td><td>محمد محمود راضي محمود</td><td>مصري</td><td>مهندس تخطيط</td><td>12 سنة</td></tr>
+              <tr><td>10</td><td>خالد علي بدير على</td><td>مصري</td><td>مهندس معماري</td><td>3 سنوات</td></tr>
+              <tr><td>11</td><td>السيد جمال ابراهيم يوسف</td><td>مصري</td><td>مهندس مساحة</td><td>6 سنوات</td></tr>
+              <tr><td>12</td><td>يوسف ساير محمد الحربي</td><td>سعودي</td><td>مهندس كهرباء</td><td>9 سنوات</td></tr>
+              <tr><td>13</td><td>عبدالرحمن الخرب</td><td>سعودي</td><td>مهندس ميكانيكا</td><td>10 سنوات</td></tr>
+              <tr><td>14</td><td>صالح محمد صالح الناجم</td><td>سعودي</td><td>فني مواقع مدني</td><td>1 سنة</td></tr>
+              <tr><td>15</td><td>حمد صالح حمد المنيصير</td><td>سعودي</td><td>شؤون الموظفين</td><td>6 سنوات</td></tr>
+              <tr><td>16</td><td>التجاني محمد عبيد</td><td>سوداني</td><td>المدير المالي</td><td>21 سنة</td></tr>
+              <tr><td>17</td><td>عايد محمد العايد</td><td>سعودي</td><td>محاسب</td><td>1 سنة</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card cred-block">
+        <h4>ثانياً: الإمكانات الفنية — المعدات والأجهزة والبرامج</h4>
+        <div class="table-wrap" style="margin-top:10px;">
+          <table class="data-table cred-table">
+            <thead>
+              <tr><th>م</th><th>النوع</th><th>الوصف</th><th>العدد</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td>أجهزة الحاسوب</td><td>حواسيب مكتبية أو محمولة عالية المواصفات لتشغيل برامج التصميم الهندسي.</td><td>15</td></tr>
+              <tr><td>2</td><td>جهاز مساحة GPS</td><td>قياس المسافات بدقة عالية، العمل في بيئات متنوعة بما فيها المناطق الوعرة، تبادل البيانات مع الأنظمة الأخرى، وتخزين بيانات المسح.</td><td>2</td></tr>
+              <tr><td>3</td><td>جهاز مساحة Total Station</td><td>يجمع قياس الزوايا والمسافات؛ للمسح الطبوغرافي وتصميم الطرق ورسم الخرائط.</td><td>2</td></tr>
+              <tr><td>4</td><td>أجهزة الطباعة والمسح الضوئي</td><td>طابعات بمقاسات مختلفة (A4، A3) وماسحات ضوئية لتحويل الوثائق والمخططات إلى نسخ رقمية.</td><td>2</td></tr>
+              <tr><td>5</td><td>طابعات A0 · A1 · A2</td><td>طباعة المخططات.</td><td>2</td></tr>
+              <tr><td>6</td><td>جهاز ميزان (Level)</td><td>تحديد مستويات الارتفاعات بدقة في أعمال المساحة والهندسة المدنية.</td><td>1</td></tr>
+              <tr><td>7</td><td>أجهزة العرض</td><td>شاشات كبيرة أو بروجكتور لعرض المخططات والعروض التقديمية.</td><td>2</td></tr>
+              <tr><td>8</td><td>برامج التصميم الهندسي</td><td>AutoCAD، Revit، SketchUp وغيرها من برامج التصميم والرسم الهندسي.</td><td>15</td></tr>
+              <tr><td>9</td><td>أدوات الرسم اليدوي</td><td>أقلام، مساطر، مثلثات وأدوات أخرى للرسم اليدوي.</td><td>—</td></tr>
+              <tr><td>10</td><td>معدات التصوير</td><td>كاميرات عالية الجودة لتوثيق المواقع والمشاريع.</td><td>2</td></tr>
+              <tr><td>11</td><td>أجهزة تحليل البيانات والتقنيات</td><td>برامج إدارة المشاريع وأدوات تحليل تكلفة المشروع.</td><td>2</td></tr>
+              <tr><td>12</td><td>معدات المكتبة</td><td>مكتبة تحتوي على مراجع هندسية وكتيبات ومجلات علمية.</td><td>—</td></tr>
+              <tr><td>13</td><td>معدات الاجتماعات</td><td>كاميرات ويب وميكروفونات لاجتماعات الفريق والعملاء عن بُعد.</td><td>5</td></tr>
+              <tr><td>14</td><td>معدات السلامة</td><td>أدوات ومعدات السلامة المهنية.</td><td>—</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card cred-block">
+        <h4>ثالثاً: التراخيص والاعتمادات والشهادات</h4>
+        <div class="table-wrap" style="margin-top:10px;">
+          <table class="data-table cred-table">
+            <thead>
+              <tr><th>الشهادة / الترخيص</th><th>الجهة المصدرة</th><th>الرقم</th><th>النطاق / التفاصيل</th><th>الصلاحية</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>ترخيص نهائي لشركات الاستشارات الهندسية — عنيزة</td><td>الهيئة السعودية للمهندسين</td><td>5100000384</td><td>هندسة كهربائية، مدنية، معمارية، ميكانيكية؛ 10 أنشطة ISIC4 منها إدارة المشاريع الإنشائية والتخطيط الحضري.</td><td><span class="nw">1445/07/05</span> – <span class="nw">1449/08/16هـ</span></td></tr>
+              <tr><td>ترخيص نهائي لشركات الاستشارات الهندسية — الرياض</td><td>الهيئة السعودية للمهندسين</td><td>5100100384</td><td>نفس التخصصات والأنشطة.</td><td><span class="nw">1447/07/09</span> – <span class="nw">1448/07/09هـ</span> <mark>يُتحقق من التجديد</mark></td></tr>
+              <tr><td>شهادة اعتماد منشأة — المكاتب الهندسية</td><td>وزارة البلديات والإسكان</td><td>2026002411</td><td>درجة التقييم الفني 61.65 — درجة اعتماد.</td><td><span class="nw">23/04/2026</span> – <span class="nw">23/04/2027م</span></td></tr>
+              <tr><td>شهادة تأهيل — الرخص الإنشائية</td><td>بلدي — أمانة منطقة القصيم</td><td>CER-2602-219</td><td>الفئة أ</td><td><span class="nw">11/02/2026</span> – <span class="nw">10/02/2027م</span></td></tr>
+              <tr><td>شهادة تأهيل — إصدار رخص السكن الجماعي للأفراد</td><td>بلدي — أمانة منطقة القصيم</td><td>CER-2602-220</td><td>الفئة أ</td><td><span class="nw">11/02/2026</span> – <span class="nw">10/02/2027م</span></td></tr>
+              <tr><td>شهادة تأهيل — الرخص التجارية</td><td>بلدي — أمانة منطقة القصيم</td><td>CER-2602-457</td><td>الفئة أ</td><td><span class="nw">25/02/2026</span> – <span class="nw">24/02/2027م</span></td></tr>
+              <tr><td>شهادة تأهيل — الإشراف على الرخص الإنشائية</td><td>بلدي — أمانة منطقة القصيم</td><td>CER-2602-458</td><td>الفئة أ</td><td><span class="nw">25/02/2026</span> – <span class="nw">24/02/2027م</span></td></tr>
+              <tr><td>شهادة تأهيل — الإشراف على الرخص الإنشائية</td><td>بلدي — أمانة منطقة الرياض</td><td>CER-2606-75</td><td>الفئة ب</td><td><span class="nw">04/06/2026</span> – <span class="nw">03/06/2027م</span></td></tr>
+              <tr><td>شهادة تأهيل — الرخص الإنشائية</td><td>بلدي — أمانة منطقة الرياض</td><td>CER-2605-653</td><td>الفئة ج</td><td><span class="nw">22/05/2026</span> – <span class="nw">21/05/2027م</span></td></tr>
+              <tr><td>ISO 9001:2015 — نظام إدارة الجودة</td><td>AMERICO — اعتماد UAF</td><td>AMER24146</td><td>الاستشارات الهندسية والمعمارية، إدارة المشاريع، التخطيط العمراني وغيرها.</td><td><span class="nw">حتى 27/01/2028م</span><br>إصدار 28/01/2025م، مراقبة سنوية</td></tr>
+              <tr><td>ISO 14001:2015 — نظام الإدارة البيئية</td><td>AMERICO — اعتماد UAF</td><td>AMER24147</td><td>النطاق نفسه.</td><td><span class="nw">حتى 27/01/2028م</span><br>إصدار 28/01/2025م، مراقبة سنوية</td></tr>
+              <tr><td>ISO 45001:2018 — نظام إدارة السلامة والصحة المهنية</td><td>AMERICO — اعتماد UAF</td><td>AMER24148</td><td>النطاق نفسه.</td><td><span class="nw">حتى 27/01/2028م</span><br>إصدار 28/01/2025م، مراقبة سنوية</td></tr>
+              <tr><td>شهادة تسجيل شركة مهنية</td><td>وزارة التجارة</td><td>س.ت 1128183726 · الموحد 7016733177</td><td>شركة مهنية شخص واحد، المركز الرئيسي عنيزة، رأس المال 100,000 ريال.</td><td>تاريخ نهاية السجل المدوّن 1447/07/14هـ <mark>يُتحقق من حالة السجل</mark></td></tr>
+              <tr><td>شهادة التسجيل في ضريبة القيمة المضافة</td><td>هيئة الزكاة والضريبة والجمارك</td><td>310519890300003</td><td>تاريخ نفاذ التسجيل 01/06/2022م.</td><td>—</td></tr>
+              <tr><td>شهادة الزكاة</td><td>هيئة الزكاة والضريبة والجمارك</td><td>—</td><td>النسخة الواردة في الملف سارية حتى 30/03/2025م.</td><td><mark>تُرفق نسخة سارية</mark></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card cred-block">
+        <h4>رابعاً: شهادات إنجاز العمل وتأييد الخبرة (18 شهادة)</h4>
+        <div class="table-wrap" style="margin-top:10px;">
+          <table class="data-table cred-table">
+            <thead>
+              <tr><th>الجهة المُصدِرة</th><th>المشروع</th><th>مدة التنفيذ</th><th>العدد</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>مصنع عبدالعزيز أحمد بن إبراهيم الفليو للأعلاف</td><td>تصميم والإشراف على مصنع أعلاف الفليو بالشماسية</td><td><span class="nw">05/06/2025</span> – <span class="nw">05/12/2025م</span></td><td>1</td></tr>
+              <tr><td>جمعية وقت الحوار للدعوة الإلكترونية</td><td>تصميم مستودعات حي المستودعات</td><td><span class="nw">06/11/2025</span> – <span class="nw">06/12/2025م</span></td><td>1</td></tr>
+              <tr><td>شركة عنيزة التعليمية المحدودة</td><td>تصميم مبنى مدارس عنيزة الأهلية — حي الخزامي؛ تعديل مخططات مشروع مدارس عنيزة الأهلية</td><td>2025م</td><td>2</td></tr>
+              <tr><td>شركة الجود العقارية</td><td>تخطيط وإشراف وتصميم مشاريع ومخططات سكنية وتجارية</td><td>2020 – 2025م</td><td>8</td></tr>
+              <tr><td>جمعية مأوى للخدمات الاجتماعية</td><td>التصميم والإشراف على مساكن (مجمع سكني) — مأوى عطاء 1</td><td><span class="nw">06/11/2024</span> – <span class="nw">01/04/2026م</span></td><td>4</td></tr>
+              <tr><td>شركة طراز للاستشارات الهندسية</td><td>عقد إصدار رخصة تدوير؛ توفير 3 مهندسين معماريين</td><td>2024 – 2026م</td><td>2</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="cred-note">صور الشهادات والتراخيص كاملة مُرفقة في ملحق العرض الفني، ويمكن التحقق منها عبر رموز QR المطبوعة عليها.</p>
+      </div>
+    </section>
+
+    <!-- TAB 6: GOVERNANCE, RISKS & CONTRACT -->
+    <section class="tab-section" id="tab-contract">
+      <div class="section-head">
+        <div>
+          <h3>الحوكمة، مصفوفة المخاطر، والملخص التعاقدي المعتمد</h3>
+          <p>مبني حصريًا على ردود مجموعة السليمان الرسمية مع استبعاد جميع بنود المقاولات والإنشاءات</p>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:16px;">
+        <div class="card">
+          <h4>الشروط التعاقدية والمالية المؤكدة</h4>
+          <div class="table-wrap" style="margin-top:8px;">
+            <table class="data-table">
+              <thead><tr><th>البند</th><th>الوضع المعتمد</th></tr></thead>
+              <tbody>
+                <tr><td>الجهة المتعاقدة</td><td><strong>مجموعة السليمان (ASG)</strong> — ولا علاقة للاستشاري بهوية المالك النهائي.</td></tr>
+                <tr><td>جدول الدفعات</td><td><strong>50%</strong> دفعة مقدمة • <strong>30%</strong> بعد شهر • <strong>20%</strong> بعد الاستلام (بدون محتجزات مذكورة).</td></tr>
+                <tr><td>صلاحية العرض</td><td><strong>30 يومًا</strong> (مؤكدة في رد 17 ديسمبر بدلًا من 60 يومًا في الدعوة الأولية).</td></tr>
+                <tr><td>نموذج العقد</td><td>لا يوجد نموذج لدى العميل؛ <strong>يحق لطرائق اقتراح صيغة العقد</strong> (سقف المسؤولية، التأمين المهني، الملكية الفكرية).</td></tr>
+                <tr><td>البنود المستبعدة</td><td><span class="badge danger">مستبعد</span> ضمان السنتين • ضمان كود البناء SBC • تأمين موقع الإنشاء • الضمان البنكي/السند لأمر للدفعة المقدمة.</td></tr>
+                <tr><td>موعد التقديم</td><td><strong>الاثنين 21 ديسمبر 2026 – 3:00 مساءً</strong> (لا تمديد لالتزام العميل بالبدء بنهاية الأسبوع القادم).</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h4>قائمة التحقق العاجلة قبل تسليم العرض (3:00م)</h4>
+          <ul style="margin-top:8px;">
+            <li><strong>ملفات التقديم المطلوبة:</strong> العرض الفني + العرض المالي بصيغة <strong>PDF</strong> ونسخ قابلة للتحرير <strong>(Word / Excel)</strong>.</li>
+            <li><strong>صيغة العقد المقترحة من طرائق:</strong> تضمين سقف المسؤولية المهنية، حقوق الملكية الفكرية، وآلية اعتماد المخرجات خارج مدة الـ 60 يومًا.</li>
+            <li><strong>مستندات العميل النظامية (قيد الانتظار):</strong> السجل التجاري، العنوان الوطني، شهادة ضريبة القيمة المضافة (أفادت أ. نغم أنها ستُشارك في أقرب وقت).</li>
+            <li><strong>العرض الفني جاهز (Word + PDF):</strong> يبقى التوقيع والختم، والسير الذاتية، وتسمية الاستشاري المقيم والخبراء المتعاونين الأربعة.</li>
+            <li><strong>توضيح صريح في العرض المالي:</strong> شمول تكلفة الاستشاري المقيم بالمدينة الغذائية والزيارات الميدانية ولقاءات تجار القصيم.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:24px;">
+        <div class="card">
+          <h4>هيكل الحوكمة</h4>
+          <div class="table-wrap"><table class="data-table">
+            <thead><tr><th>المستوى</th><th>الأطراف</th><th>المسؤوليات</th></tr></thead>
+            <tbody>
+              <tr><td><strong>العميل</strong></td><td>مجموعة السليمان</td><td>اعتماد المخرجات والقرارات الاستراتيجية وأي تغيير في النطاق.</td></tr>
+              <tr><td><strong>لجنة التوجيه</strong></td><td>ممثلو المجموعة وإدارة المدينة الغذائية + مدير المشروع</td><td>مراجعة نتائج المراحل في ورش العمل وحسم التوجهات.</td></tr>
+              <tr><td><strong>فريق الدراسة</strong></td><td>مدير المشروع والفريق الفني والاستشاري المقيم</td><td>التنفيذ اليومي، التقارير، المخاطر، ضبط الجودة.</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+        <div class="card">
+          <h4>مصفوفة المسؤوليات (RACI)</h4>
+          <div class="table-wrap"><table class="data-table raci">
+            <thead><tr><th>النشاط</th><th>العميل</th><th>مدير المشروع</th><th>الفريق الفني</th><th>المقيم</th></tr></thead>
+            <tbody>
+              <tr><td>تثبيت النطاق وخطة العمل</td><td><strong style="color:var(--accent)">A</strong></td><td>R</td><td>C</td><td>I</td></tr>
+              <tr><td>الوصول إلى التجار والجهات</td><td>R</td><td><strong style="color:var(--accent)">A</strong></td><td>I</td><td>R</td></tr>
+              <tr><td>جمع البيانات والمقابلات</td><td>I</td><td><strong style="color:var(--accent)">A</strong></td><td>R</td><td>R</td></tr>
+              <tr><td>تقدير الطلب والطاقات</td><td>C</td><td><strong style="color:var(--accent)">A</strong></td><td>R</td><td>C</td></tr>
+              <tr><td>المخطط الكتلي وجدول المساحات</td><td>C</td><td><strong style="color:var(--accent)">A</strong></td><td>R</td><td>I</td></tr>
+              <tr><td>اعتماد المخرجات</td><td><strong style="color:var(--accent)">A</strong></td><td>R</td><td>C</td><td>I</td></tr>
+            </tbody>
+          </table></div>
+          <p style="font-size:13px;margin-top:8px;">R منفّذ • A مسؤول ومعتمِد • C يُستشار • I يُبلَّغ</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h4>مصفوفة المخاطر التشغيلية والتعاقدية (تفاعلية)</h4>
+        <div class="filter-row" id="riskFilters" style="margin-top:10px;">
+          <button class="chip active" data-risk="all">الكل</button>
+          <button class="chip" data-risk="high">أولوية عالية</button>
+          <button class="chip" data-risk="medium">أولوية متوسطة</button>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="riskTable">
+            <thead>
+              <tr>
+                <th>الخطر</th>
+                <th>المستوى</th>
+                <th>الأثر المحتمل</th>
+                <th>خطة التخفيف المقترحة من طرائق</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-level="high">
+                <td><strong>غياب بيانات سوقية/تاريخية لدى العميل</strong></td>
+                <td><span class="badge danger">عالي</span></td>
+                <td>تأخر نمذجة الطلب وتقدير السعات التخزينية.</td>
+                <td>بدء مسح ميداني فوري عبر الاستشاري المقيم بعنيزة ومقابلات تجار حراج التمور والقصيم منذ الأسبوع الأول.</td>
+              </tr>
+              <tr data-level="high">
+                <td><strong>الموسمية الحادة لموسم التمور</strong></td>
+                <td><span class="badge danger">عالي</span></td>
+                <td>تحجيم مبالغ فيه للثلاجات خارج الموسم أو عجز أثناء الذروة.</td>
+                <td>تصميم مناطق مرنة متعددة الاستخدام (تبديل بين التبريد/العبور السريع/الفواكه والخضروات) ومحاكاة سيناريوهات الذروة.</td>
+              </tr>
+              <tr data-level="high">
+                <td><strong>ضيق مدة الـ 60 يومًا وتأخر الاعتمادات</strong></td>
+                <td><span class="badge danger">عالي</span></td>
+                <td>تأخر طرح RFP للمكاتب الهندسية وتهديد هدف الـ 14 شهرًا.</td>
+                <td>تثبيت قاعدة أن الـ 60 يومًا لا تشمل فترات المراجعة، وعقد مراجعات أسبوعية سريعة مع إدارة المدينة الغذائية.</td>
+              </tr>
+              <tr data-level="medium">
+                <td><strong>تداخل مسارات B2B والشاحنات مع B2C والدارك ستور</strong></td>
+                <td><span class="badge warn">متوسط</span></td>
+                <td>اختناق مروري وتراجع سرعة الميل الأخير وسلامة الغذاء.</td>
+                <td>فصل كامل للأرصفة والبوابات ومسارات الحركة في المخطط الكتلي DWG (جبهة للشاحنات الثقيلة وجبهة لمركبات الميل الأخير ونقاط الاستلام).</td>
+              </tr>
+              <tr data-level="medium">
+                <td><strong>تأخر استلام المستندات النظامية للعميل</strong></td>
+                <td><span class="badge warn">متوسط</span></td>
+                <td>تأخر إصدار الفاتورة الضريبية والدفعة المقدمة (50%).</td>
+                <td>تسليم العرض في الموعد مع ربط بدء العد التنازلي للـ 60 يومًا بتوقيع العقد واستلام الدفعة المقدمة.</td>
+              </tr>
+              <tr data-level="medium">
+                <td><strong>سرية بيانات العميل والتجار</strong></td>
+                <td><span class="badge warn">متوسط</span></td>
+                <td>تسرّب معلومات تجارية حساسة عند استخدام أدوات التحليل.</td>
+                <td>أدوات مؤسسية خاصة فقط، صلاحيات وصول محددة، والالتزام باتفاقية السرية.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>شركة طرائق للاستشارات الهندسية — عنيزة، القصيم | عرض فني وتشغيلي مخصص لـ FLOW-FC-RFP-001</span>
+      <span>مستند تفاعلي ذاتي التشغيل • مصمم وفق الهوية البصرية لشركة طرائق</span>
+    </footer>
+  </main>
+
+  <script>
+    // ---------- Navigation Tabs ----------
+    const navBtns = document.querySelectorAll('.nav-btn');
+    const sections = document.querySelectorAll('.tab-section');
+
+    function activateTab(tabId) {
+      navBtns.forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
+      sections.forEach(s => s.classList.toggle('active', s.id === 'tab-' + tabId));
+    }
+    navBtns.forEach(btn => btn.addEventListener('click', () => activateTab(btn.dataset.tab)));
+
+    // ---------- Indicative Area Data (16,000 m² BUA) ----------
+    const activities = [
+      { name: 'ثلاجات التبريد والتجميد', area: 4800, color: '#1a1a1a', tag: 'سلسلة التبريد', desc: 'غرف مبردة (0° إلى +4°) ومجمدة (-18° إلى -25°) بمرونة تشغيلية لموسم التمور والفواكه والخضروات.' },
+      { name: 'مصنع التعبئة والتغليف الغذائي', area: 3200, color: '#EE6A2C', tag: 'الإنتاج الغذائي', desc: 'خطوط تنظيف وفرز وتبخير وتعبئة للتمور والفواكه وفق اشتراطات سلامة الغذاء (SFDA).' },
+      { name: 'منصة تداول التمور والفواكه والخضروات', area: 2600, color: '#58585a', tag: 'تداول B2B', desc: 'مساحة تداول واستلام وفرز سريع متكاملة مع حراج التمور والسوق الصباحي بالمدينة الغذائية.' },
+      { name: 'العبور السريع وأنفاق التجميد', area: 2000, color: '#7a7a7a', tag: 'سرعة التدفق', desc: 'ممر عبور سريع (Cross-Docking) للشحنات العاجلة وأنفاق تجميد سريع (Blast Freezers) لرفع العمر التخزيني.' },
+      { name: 'صالة خدمات القيمة المضافة (VAS)', area: 1350, color: '#9a9a9a', tag: 'قيمة مضافة', desc: 'إعادة تغليف، تجميع طلبات خاصة، وضع ملصقات، وتجهيز عبوات التصدير والتجزئة.' },
+      { name: 'الدارك ستور (خدمات الميل الأخير)', area: 1200, color: '#b8b8b8', tag: 'تجارة إلكترونية B2C', desc: 'تجهيز سريع لطلبات المستهلكين والتطبيقات مع نقاط استلام مباشرة ومنفصلة عن الشاحنات الثقيلة.' },
+      { name: 'مختبر الجودة والمكاتب والمرافق المساندة', area: 850, color: '#d4d4d4', tag: 'دعم وجودة', desc: 'مختبر فحص جودة (400 م²) + مكاتب إدارة مجموعة السليمان ونقاط استلام العملاء والخدمات (450 م²).' }
+    ];
+
+    const totalArea = activities.reduce((s, a) => s + a.area, 0);
+    const areaBar = document.getElementById('areaBar');
+    const areaLegend = document.getElementById('areaLegend');
+    const activityCards = document.getElementById('activityCards');
+
+    activities.forEach(a => {
+      const pct = ((a.area / totalArea) * 100).toFixed(1);
+      const seg = document.createElement('div');
+      seg.className = 'area-seg';
+      seg.style.width = pct + '%';
+      seg.style.background = a.color;
+      seg.title = `${a.name}: ${a.area.toLocaleString('ar-SA')} م² (${pct}%)`;
+      areaBar.appendChild(seg);
+
+      const leg = document.createElement('div');
+      leg.className = 'legend-item';
+      leg.innerHTML = `<span style="display:flex;align-items:center;gap:8px;"><span class="legend-dot" style="background:${a.color}"></span>${a.name}</span><strong>${a.area.toLocaleString('ar-SA')} م² (${pct}%)</strong>`;
+      areaLegend.appendChild(leg);
+
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.style.borderTop = `2px solid ${a.color}`;
+      card.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+          <span class="badge">${a.tag}</span>
+          <strong style="color:${a.color};font-size:13px;">~${a.area.toLocaleString('ar-SA')} م²</strong>
+        </div>
+        <h4>${a.name}</h4>
+        <p>${a.desc}</p>
+      `;
+      activityCards.appendChild(card);
+    });
+
+    // ---------- Interactive SVG Mind Maps ----------
+    const mindMaps = {
+      scope: {
+        root: {
+          id: 's-root', label: 'FLOW Fulfillment Center\nالمدينة الغذائية – عنيزة', tag: 'المشروع المحوري',
+          desc: 'دراسة تشغيلية وتصميم وظيفي فقط على أرض فضاء 24,000 م² (مساحة إنشائية 16,000 م²) بتشغيل ذاتي من مجموعة السليمان.',
+          bullets: ['خدمة B2B وB2C معًا', 'خدمة المدينة الغذائية وعملاء خارجيين', 'مدة الدراسة 60 يومًا والتشغيل خلال 14 شهرًا']
+        },
+        right: [
+          {
+            id: 's-r1', label: 'مصنع التعبئة والتغليف', color: '#EE6A2C', tag: 'نشاط أساسي 1',
+            desc: 'صالة إنتاجية متكاملة للتنظيف والفرز والتبخير والتعبئة للتمور والفواكه.',
+            bullets: ['خطوط تنظيف وفرز آلي ويدوي', 'غرف تبخير معتمدة غذائيًا', 'توافق تام مع متطلبات سلامة الغذاء']
+          },
+          {
+            id: 's-r2', label: 'صالة خدمات القيمة المضافة', color: '#9a9a9a', tag: 'نشاط أساسي 2',
+            desc: 'تجهيز وتعبئة مخصصة للعملاء التجاريين وسلاسل التجزئة.',
+            bullets: ['تجميع العروض والعبوات الخاصة', 'الوسم والباركود وتتبع الدفعات', 'مرونة توسع حسب الطلب الموسمي']
+          },
+          {
+            id: 's-r3', label: 'ثلاجات التبريد والتجميد', color: '#8a8a8a', tag: 'نشاط أساسي 3',
+            desc: 'مخازن مبردة ومجمدة متعددة النطاقات الحرارية.',
+            bullets: ['تحجيم السعة وفق بيانات السوق والموسمية', 'فصل الروائح والرطوبة بين التمور والفواكه', 'متطلبات أداء جاهزة لـ RFP الهندسي']
+          },
+          {
+            id: 's-r4', label: 'منصة التداول (تمور وخضار)', color: '#9a9a9a', tag: 'نشاط أساسي 4',
+            desc: 'منصة تداول وفرز سريع للتمور والفواكه والخضروات.',
+            bullets: ['تكامل مباشر مع حراج التمور والسوق الصباحي', 'سرعة تدوير المخزون وتقليل الفاقد', 'استقبال تجار المنطقة والعملاء الخارجيين']
+          }
+        ],
+        left: [
+          {
+            id: 's-l1', label: 'دارك ستور (الميل الأخير)', color: '#1a1a1a', tag: 'نشاط أساسي 5',
+            desc: 'مركز تجهيز سريع لطلبات B2C والتجارة الإلكترونية.',
+            bullets: ['مسار مستقل عن شاحنات الجملة', 'نقاط استلام مباشرة للعملاء', 'تكامل مع أنظمة إدارة الطلبات']
+          },
+          {
+            id: 's-l2', label: 'العبور السريع وأنفاق التجميد', color: '#9a9a9a', tag: 'نشاط أساسي 6',
+            desc: 'ممر عبور سريع (Cross-Docking) وأنفاق تجميد سريع.',
+            bullets: ['تقليص زمن بقاء البضائع العابرة', 'تجميد صدمي سريع للحفاظ على الجودة', 'ربط مباشر بأرصفة الاستلام والشحن']
+          },
+          {
+            id: 's-l3', label: 'المرافق المساندة والجودة', color: '#9a9a9a', tag: 'مكونات مساندة',
+            desc: 'مختبر جودة، نقاط استلام عملاء، ومكاتب إدارية وتشغيلية.',
+            bullets: ['فحص عينات عند الاستلام وقبل الشحن', 'نقاط تسليم مهيأة لعملاء B2C', 'خدمات العاملين والمرافق الفنية']
+          },
+          {
+            id: 's-l4', label: 'المخرج الهندسي (DWG + RFP)', color: '#9a9a9a', tag: 'مخرج نهائي',
+            desc: 'مخطط كتلي تفصيلي DWG وجدول مساحات لإعداد RFP للمكاتب الهندسية لاحقًا.',
+            bullets: ['لا يشمل تصميمًا معماريًا مبدئيًا أو إنشائيًا', 'يحدد متطلبات الأداء للمرحلة الهندسية', 'يُسلّم بصيغ قابلة للتحرير وDWG']
+          }
+        ]
+      },
+      method: {
+        root: {
+          id: 'm-root', label: 'منهجية الدراسة\n60 يومًا تقويميًا', tag: 'خطة التنفيذ',
+          desc: 'منهجية هجينة (PMI + تصميم وظيفي تشغيلي) لا تشمل فترات المراجعة والاعتماد من العميل.',
+          bullets: ['انطلاق متوقع نهاية الأسبوع القادم', 'مراجعات أسبوعية مع فريق مجموعة السليمان', 'مرتبطة بهدف التشغيل خلال 14 شهرًا']
+        },
+        right: [
+          {
+            id: 'm-r1', label: '1. الإطلاق والاستشاري المقيم', color: '#EE6A2C', tag: 'الأسبوع 1',
+            desc: 'مباشرة استشاري مقيم واحد على الأقل مع فريق الإدارة بالمدينة الغذائية طوال مدة الدراسة.',
+            bullets: ['استفادة مباشرة من مقر طرائق في عنيزة', 'حوكمة التواصل وخطط المقابلات', 'تثبيت معايير القياس والمخرجات']
+          },
+          {
+            id: 'm-r2', label: '2. مسح السوق وتجار القصيم', color: '#8a8a8a', tag: 'الأسبوع 2 – 4',
+            desc: 'توليد بيانات الطلب والمزادات والموسمية لعدم توفر دراسة سابقة لدى العميل.',
+            bullets: ['مقابلات ميدانية مع تجار مختلف مناطق القصيم', 'تحليل أحجام حراج التمور والسوق الصباحي', 'زيارات ميدانية لمشروعات مشابهة (Benchmarking)']
+          },
+          {
+            id: 'm-r3', label: '3. النموذج التشغيلي والتحجيم', color: '#9a9a9a', tag: 'الأسبوع 4 – 6',
+            desc: 'تحويل بيانات الطلب إلى طاقات استيعابية وجداول مساحات ومعايير تشغيلية.',
+            bullets: ['تحجيم غرف التبريد والتجميد وأنفاق التجميد', 'تحديد خطوط الإنتاج والتبخير والتعبئة', 'نمذجة تدفقات B2B وB2C والدارك ستور']
+          }
+        ],
+        left: [
+          {
+            id: 'm-l1', label: '4. المخطط الكتلي التفصيلي DWG', color: '#9a9a9a', tag: 'الأسبوع 6 – 8',
+            desc: 'إعداد التوزيع الوظيفي التفصيلي داخل 16,000 م² وساحات الشاحنات ضمن 24,000 م².',
+            bullets: ['فصل مسارات الاستلام والشحن والميل الأخير', 'تخطيط المناطق الحرارية والنظافة الغذائية', 'تسليم ملفات DWG نظيفة ومعتمدة']
+          },
+          {
+            id: 'm-l2', label: '5. حزمة RFP للمكاتب الهندسية', color: '#9a9a9a', tag: 'الأسبوع 8 – 9',
+            desc: 'إعداد متطلبات الأداء والمواصفات الوظيفية اللازمة لطرح التصميم الهندسي لاحقًا.',
+            bullets: ['مصفوفة متطلبات MEP والتبريد الصناعي', 'مؤشرات الأداء التشغيلي (KPIs)', 'خارطة طريق تنفيذية لـ 12 شهرًا حتى التشغيل']
+          },
+          {
+            id: 'm-l3', label: '6. هدف التشغيل (14 شهرًا)', color: '#1a1a1a', tag: 'الأفق الاستراتيجي',
+            desc: 'ضمان انتقال سلس من الدراسة (شهران) إلى التصميم والتنفيذ والتشغيل (12 شهرًا).',
+            bullets: ['تقليص مخاطر إعادة التصميم الهندسي', 'تحديد أولويات التوريد طويلة الأجل (التبريد)', 'جاهزية التشغيل الذاتي لمجموعة السليمان']
+          }
+        ]
+      },
+      governance: {
+        root: {
+          id: 'g-root', label: 'الحوكمة والتعاقد\nمجموعة السليمان × طرائق', tag: 'الإطار التعاقدي',
+          desc: 'إطار تعاقدي استشاري صافٍ تم تنقيحه رسميًا من كافة بنود المقاولات والإنشاءات.',
+          bullets: ['التعاقد المباشر مع مجموعة السليمان (ASG)', 'صلاحية العرض 30 يومًا', 'التسليم الاثنين 21 ديسمبر الساعة 3:00م']
+        },
+        right: [
+          {
+            id: 'g-r1', label: 'هيكل الدفعات (50 / 30 / 20)', color: '#9a9a9a', tag: 'الشروط المالية',
+            desc: 'جدول دفعات واضح ومعتمد من مشتريات مجموعة السليمان.',
+            bullets: ['50% دفعة مقدمة عند التعاقد', '30% بعد مرور شهر من البدء', '20% بعد الاستلام النهائي للمخرجات']
+          },
+          {
+            id: 'g-r2', label: 'البنود المستبعدة رسميًا', color: '#9a9a9a', tag: 'حماية تعاقدية',
+            desc: 'تم استبعاد كافة التزامات المقاولين الإنشائيين برد 17 ديسمبر.',
+            bullets: ['استبعاد ضمان السنتين بعد الإتمام', 'استبعاد ضمان كود البناء SBC وتأمين موقع الإنشاء', 'استبعاد الضمان البنكي / السند لأمر للدفعة المقدمة']
+          }
+        ],
+        left: [
+          {
+            id: 'g-l1', label: 'العقد المقترح من طرائق', color: '#EE6A2C', tag: 'مبادرة الاستشاري',
+            desc: 'أفاد العميل بعدم وجود نموذج عقد وأتاح لطرائق اقتراح الصيغة المناسبة.',
+            bullets: ['تحديد سقف المسؤولية المهنية والتأمين المهني', 'توضيح حقوق الملكية الفكرية للمخرجات', 'فصل فترات المراجعة والاعتماد عن الـ 60 يومًا']
+          },
+          {
+            id: 'g-l2', label: 'المستندات والجاهزية للتسليم', color: '#8a8a8a', tag: 'متطلبات التسليم',
+            desc: 'استكمال المتطلبات الإدارية والنظامية لتسليم العرض في موعده.',
+            bullets: ['تقديم PDF + Word/Excel (فني ومالي)', 'بانتظار: السجل التجاري، العنوان الوطني، وضريبة القيمة المضافة للعميل', 'التزام صارم بالسرية (NDA) وحماية البيانات']
+          }
+        ]
+      }
+    };
+
+    let currentMapKey = 'scope';
+    let currentZoom = 1;
+
+    function selectNode(node) {
+      document.getElementById('mmTag').textContent = node.tag;
+      document.getElementById('mmTitle').textContent = node.label.replace('\n', ' — ');
+      document.getElementById('mmDesc').textContent = node.desc;
+      const ul = document.getElementById('mmBullets');
+      ul.innerHTML = '';
+      node.bullets.forEach(b => {
+        const li = document.createElement('li');
+        li.textContent = b;
+        ul.appendChild(li);
+      });
+      document.querySelectorAll('.mm-node').forEach(el => {
+        el.classList.toggle('selected', el.dataset.id === node.id);
+      });
+    }
+
+    function renderMindMap(key) {
+      currentMapKey = key;
+      const data = mindMaps[key];
+      const W = 860, H = 500;
+      const cx = W / 2, cy = H / 2;
+      const rootW = 210, rootH = 74;
+      const childW = 215, childH = 54;
+
+      let svg = `<svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}" xmlns="http://www.w3.org/2000/svg">`;
+
+      function drawBranch(items, isRight) {
+        const count = items.length;
+        const gap = H / (count + 1);
+        const x = isRight ? cx + 175 : cx - 175 - childW;
+        items.forEach((item, idx) => {
+          const y = gap * (idx + 1) - childH / 2;
+          const startX = isRight ? cx + rootW / 2 : cx - rootW / 2;
+          const endX = isRight ? x : x + childW;
+          const midX = (startX + endX) / 2;
+          const endY = y + childH / 2;
+
+          svg += `<path d="M ${startX} ${cy} C ${midX} ${cy}, ${midX} ${endY}, ${endX} ${endY}" fill="none" stroke="#c4c4c4" stroke-width="1.2"/>`;
+          svg += `
+            <g class="mm-node" data-id="${item.id}">
+              <rect x="${x}" y="${y}" width="${childW}" height="${childH}" rx="27" fill="#ffffff" stroke="#58585a" stroke-width="1"/>
+              
+              <text x="${x + childW / 2}" y="${y + 23}" text-anchor="middle" fill="#1a1a1a" font-size="13" font-weight="600">${item.label}</text>
+              <text x="${x + childW / 2}" y="${y + 41}" text-anchor="middle" fill="#737373" font-size="11">${item.tag}</text>
+            </g>
+          `;
+        });
+      }
+
+      drawBranch(data.right, true);
+      drawBranch(data.left, false);
+
+      const rootLines = data.root.label.split('\n');
+      svg += `
+        <g class="mm-node selected" data-id="${data.root.id}">
+          <rect x="${cx - rootW / 2}" y="${cy - rootH / 2}" width="${rootW}" height="${rootH}" rx="37" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1"/>
+          <text x="${cx}" y="${cy - 6}" text-anchor="middle" fill="#fff" font-size="14.5" font-weight="800">${rootLines[0]}</text>
+          <text x="${cx}" y="${cy + 16}" text-anchor="middle" fill="#cfcfcf" font-size="12" font-weight="600">${rootLines[1] || ''}</text>
+        </g>
+      `;
+      svg += `</svg>`;
+
+      const wrap = document.getElementById('mmSvgWrap');
+      wrap.innerHTML = svg;
+      wrap.style.transform = `scale(${currentZoom})`;
+
+      const allNodes = [data.root, ...data.right, ...data.left];
+      wrap.querySelectorAll('.mm-node').forEach(el => {
+        el.addEventListener('click', () => {
+          const found = allNodes.find(n => n.id === el.dataset.id);
+          if (found) selectNode(found);
+        });
+      });
+
+      selectNode(data.root);
+    }
+
+    document.querySelectorAll('.mm-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.mm-tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentZoom = 1;
+        renderMindMap(btn.dataset.map);
+      });
+    });
+
+    document.getElementById('zoomInBtn').addEventListener('click', () => {
+      currentZoom = Math.min(1.35, +(currentZoom + 0.1).toFixed(2));
+      document.getElementById('mmSvgWrap').style.transform = `scale(${currentZoom})`;
+    });
+    document.getElementById('zoomOutBtn').addEventListener('click', () => {
+      currentZoom = Math.max(0.75, +(currentZoom - 0.1).toFixed(2));
+      document.getElementById('mmSvgWrap').style.transform = `scale(${currentZoom})`;
+    });
+    document.getElementById('zoomResetBtn').addEventListener('click', () => {
+      currentZoom = 1;
+      document.getElementById('mmSvgWrap').style.transform = `scale(1)`;
+    });
+
+    renderMindMap('scope');
+
+    // ---------- Risk Filter ----------
+    document.querySelectorAll('#riskFilters .chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        document.querySelectorAll('#riskFilters .chip').forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        const level = chip.dataset.risk;
+        document.querySelectorAll('#riskTable tbody tr').forEach(tr => {
+          tr.style.display = (level === 'all' || tr.dataset.level === level) ? '' : 'none';
+        });
+      });
+    });
+
+    // ---------- Global Quick Search ----------
+    const searchInput = document.getElementById('globalSearch');
+    const searchBanner = document.getElementById('searchBanner');
+    const searchSummary = document.getElementById('searchSummary');
+    const clearSearchBtn = document.getElementById('clearSearchBtn');
+
+    function runSearch(q) {
+      const term = q.trim();
+      if (!term) {
+        searchBanner.classList.remove('show');
+        const activeBtn = document.querySelector('.nav-btn.active');
+        activateTab(activeBtn ? activeBtn.dataset.tab : 'overview');
+        return;
+      }
+      let matches = 0;
+      sections.forEach(sec => {
+        const hit = sec.textContent.toLowerCase().includes(term.toLowerCase());
+        sec.classList.toggle('active', hit);
+        if (hit) matches++;
+      });
+      searchBanner.classList.add('show');
+      searchSummary.textContent = matches > 0
+        ? `تم العثور على "${term}" في ${matches} قسم/أقسام من الدراسة (تم إظهارها معًا).`
+        : `لا توجد نتائج مطابقة لـ "${term}".`;
+    }
+
+    searchInput.addEventListener('input', e => runSearch(e.target.value));
+    clearSearchBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      runSearch('');
+    });
+
+    // ---------- Conceptual Site Siting on Real KML Geometry ----------
+    const sitingOptions = {
+      A: {
+        tag: 'الخيار الموصى به (أ)',
+        title: 'الركن الشمالي الشرقي للقطعة 1 (تقاطع المحاور)',
+        desc: 'قطعة منتظمة 200م × 120م (24,000 م²) تقع مباشرة على تقاطع المحورين الداخليين بعرض 25 م شمالًا و25 م شرقًا.',
+        bullets: [
+          'واجهتان رئيسيتان تسمحان بفصل تام 100% بين شاحنات B2B ومركبات الميل الأخير B2C.',
+          'توسط مثالي لخدمة حراج التمور والأنشطة المحيطة داخل المدينة الغذائية والعملاء من خارجها.',
+          'شكل مستطيل منتظم يرفع كفاءة توزيع الـ 16,000 م² الإنشائية دون زوايا مهدرة.'
+        ],
+        svg: `
+          <rect x="326" y="162" width="200" height="120" fill="rgba(238,106,44,0.10)" stroke="#EE6A2C" stroke-width="3"/>
+          <rect x="358" y="174" width="160" height="100" fill="rgba(238,106,44,0.22)" stroke="#1a1a1a" stroke-width="1"/>
+          <text x="438" y="218" text-anchor="middle" fill="#1a1a1a" font-size="13" font-weight="700">FLOW Center (24,000 م²)</text>
+          <text x="438" y="236" text-anchor="middle" fill="#58585a" font-size="11">مبنى 16,000 م² (200م × 120م)</text>
+        `
+      },
+      B: {
+        tag: 'الخيار البديل (ب)',
+        title: 'الواجهة الغربية للقطعة 3 (قرب المدخل الشرقي)',
+        desc: 'قطعة منتظمة 200م × 120م (24,000 م²) تطل غربًا على المحور الداخلي (25 م) وتقترب من الواجهة الشرقية للطريق الرئيسي.',
+        bullets: [
+          'وصول أسرع لعملاء خارج المدينة الغذائية ومركبات التوصيل السريع (B2C).',
+          'إمكانية فتح مدخل مباشر من الواجهة الشرقية لتخفيف حركة الشاحنات داخل المدينة.',
+          'يحتاج ربطًا تنظيميًا أوثق مع حراج التمور والأنشطة في القطعة 1 عبر المحور الأوسط.'
+        ],
+        svg: `
+          <rect x="572" y="220" width="200" height="120" fill="rgba(26,26,26,0.05)" stroke="#8a8a8a" stroke-width="3"/>
+          <rect x="604" y="232" width="160" height="100" fill="rgba(26,26,26,0.12)" stroke="#1a1a1a" stroke-width="1"/>
+          <text x="684" y="276" text-anchor="middle" fill="#1a1a1a" font-size="13" font-weight="700">FLOW Center (24,000 م²)</text>
+          <text x="684" y="294" text-anchor="middle" fill="#58585a" font-size="11">القطعة 3 (200م × 120م)</text>
+        `
+      },
+      C: {
+        tag: 'الخيار البديل (ج)',
+        title: 'الجزء الغربي من القطعة 2 (التخطيط الخطي)',
+        desc: 'استغلال النصف الغربي الأعمق من القطعة 2 (قبل تدرّج عمقها شرقًا إلى 57 م) بمساحة ~24,000 م² على المحور الشمالي (25 م).',
+        bullets: [
+          'مناسب لتدفق خطي طولي (Linear Flow) مع واجهة طويلة على الطريق الداخلي.',
+          'يتيح احتياطي توسع مستقبلي داخل نفس القطعة (إجمالي القطعة 47,067 م²).',
+          'تدرّج الضلع الشمالي المائل يتطلب معالجة هندسية للساحات والارتدادات.'
+        ],
+        svg: `
+          <polygon points="34,7 285,39 285,121 26,118" fill="rgba(26,26,26,0.05)" stroke="#9a9a9a" stroke-width="3"/>
+          <rect x="55" y="42" width="205" height="68" fill="rgba(26,26,26,0.12)" stroke="#1a1a1a" stroke-width="1"/>
+          <text x="157" y="74" text-anchor="middle" fill="#1a1a1a" font-size="12.5" font-weight="700">FLOW Center (~24,000 م²)</text>
+          <text x="157" y="90" text-anchor="middle" fill="#58585a" font-size="10.5">تخطيط خطي – القطعة 2</text>
+        `
+      }
+    };
+
+    function renderSitingOption(key) {
+      const opt = sitingOptions[key];
+      document.getElementById('proposedSiteOverlay').innerHTML = opt.svg;
+      document.getElementById('sitingTag').textContent = opt.tag;
+      document.getElementById('sitingTitle').textContent = opt.title;
+      document.getElementById('sitingDesc').textContent = opt.desc;
+      const ul = document.getElementById('sitingBullets');
+      ul.innerHTML = '';
+      opt.bullets.forEach(b => {
+        const li = document.createElement('li');
+        li.textContent = b;
+        ul.appendChild(li);
+      });
+    }
+
+    document.querySelectorAll('#sitingTabs .mm-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#sitingTabs .mm-tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderSitingOption(btn.dataset.opt);
+        if (typeof window.syncEarthOption === 'function') window.syncEarthOption(btn.dataset.opt);
+      });
+    });
+    renderSitingOption('A');
+
+    // ---------- Live Leaflet Satellite + Streets Map (Google Earth Context) ----------
+    (function initEarthMap() {
+      const el = document.getElementById('earthMap');
+      if (!el || typeof L === 'undefined') return;
+
+      const mapData = {"parcels":[{"name":"القطعة 1 (171,355 م²)","coords":[[26.110141,44.028396],[26.110146,44.028302],[26.110157,44.02821],[26.110175,44.028118],[26.110199,44.028029],[26.110229,44.027941],[26.110265,44.027857],[26.110307,44.027776],[26.110355,44.027698],[26.110408,44.027626],[26.110466,44.027558],[26.110528,44.027495],[26.110595,44.027437],[26.110665,44.027386],[26.110739,44.027341],[26.110816,44.027302],[26.110896,44.02727],[26.110977,44.027245],[26.11106,44.027228],[26.111144,44.027217],[26.111228,44.027214],[26.111312,44.027218],[26.113087,44.027377],[26.113131,44.027431],[26.113078,44.032514],[26.113032,44.032564],[26.1103,44.032525],[26.110131,44.032523],[26.110087,44.032472],[26.110088,44.032367],[26.110141,44.028396]]},{"name":"القطعة 2 (47,067 م²)","coords":[[26.114455,44.0275],[26.114494,44.027554],[26.114431,44.028074],[26.113915,44.032527],[26.113864,44.032576],[26.113393,44.032569],[26.113349,44.032518],[26.113402,44.027456],[26.113447,44.02741],[26.114455,44.0275]]},{"name":"القطعة 3 (130,608 م²)","coords":[[26.110085,44.032872],[26.110089,44.033309],[26.110098,44.033746],[26.110114,44.034183],[26.110135,44.034619],[26.110162,44.035055],[26.110195,44.035491],[26.110229,44.035901],[26.110238,44.035977],[26.110255,44.036051],[26.110279,44.036124],[26.110309,44.036193],[26.110345,44.036258],[26.110388,44.036319],[26.110435,44.036375],[26.110488,44.036426],[26.110545,44.036469],[26.110606,44.036507],[26.11067,44.036537],[26.110736,44.03656],[26.110804,44.036575],[26.110873,44.036582],[26.110943,44.036581],[26.111012,44.036573],[26.11108,44.036557],[26.112419,44.036156],[26.112523,44.036121],[26.112626,44.036078],[26.112725,44.036028],[26.112822,44.035972],[26.112915,44.035908],[26.113005,44.035838],[26.11309,44.035762],[26.11317,44.03568],[26.113246,44.035593],[26.113317,44.0355],[26.113382,44.035403],[26.113441,44.035301],[26.113495,44.035195],[26.113542,44.035086],[26.113583,44.034973],[26.113617,44.034858],[26.113644,44.034741],[26.113665,44.034622],[26.113699,44.034384],[26.113736,44.034079],[26.113821,44.033335],[26.113868,44.032925],[26.113829,44.032875],[26.113122,44.032865],[26.110296,44.032825],[26.11013,44.032823],[26.110085,44.032872]]}],"roads":[{"name":"محور طريق داخلي شرق–غرب (~25 م)","coords":[[26.11339,44.02725],[26.11334,44.0327],[26.11309,44.0327],[26.11314,44.02725],[26.11339,44.02725]]},{"name":"محور طريق داخلي شمال–جنوب (~25 م)","coords":[[26.11386,44.03253],[26.11386,44.03287],[26.11005,44.03283],[26.11005,44.03251],[26.11386,44.03253]]}],"options":{"A":{"plot":[[26.113054,44.030493],[26.113033,44.032493],[26.11195,44.032479],[26.111971,44.030479],[26.113054,44.030493]],"bldg":[[26.112942,44.030811],[26.112926,44.032412],[26.112023,44.0324],[26.11204,44.0308],[26.112942,44.030811]],"color":"#EE6A2C"},"B":{"plot":[[26.112489,44.032937],[26.112468,44.034938],[26.111385,44.034924],[26.111406,44.032923],[26.112489,44.032937]],"bldg":[[26.112378,44.033256],[26.112361,44.034856],[26.111458,44.034845],[26.111475,44.033244],[26.112378,44.033256]],"color":"#8a8a8a"},"C":{"plot":[[26.11444,44.02755],[26.11417,44.03005],[26.11338,44.03005],[26.11343,44.02746],[26.11444,44.02755]],"bldg":null,"color":"#9a9a9a"}},"zones":[{"name":"منصة تداول التمور والفواكه والخضروات (2,600 م²)","hex":"#9a9a9a","desc":"50م × 52م | ملاصقة لأرصفة الاستلام الغربية وحراج التمور.","coords":[[26.112942,44.030811],[26.112937,44.031312],[26.112468,44.031306],[26.112473,44.030805],[26.112942,44.030811]]},{"name":"العبور السريع وأنفاق التجميد (2,000 م²)","hex":"#9a9a9a","desc":"50م × 40م | Cross-Docking + أنفاق تجميد صدمي.","coords":[[26.112473,44.030805],[26.112468,44.031306],[26.112107,44.031301],[26.112112,44.030801],[26.112473,44.030805]]},{"name":"مختبر الجودة وفحص العينات (400 م²)","hex":"#9a9a9a","desc":"50م × 8م | فحص الجودة عند الاستلام وقبل الشحن.","coords":[[26.112112,44.030801],[26.112107,44.031301],[26.112035,44.0313],[26.11204,44.0308],[26.112112,44.030801]]},{"name":"ثلاجات التبريد والتجميد (4,800 م²)","hex":"#8a8a8a","desc":"80م × 60م | النواة الحرارية المبردة والمجمدة.","coords":[[26.112937,44.031312],[26.112929,44.032112],[26.112387,44.032105],[26.112396,44.031305],[26.112937,44.031312]]},{"name":"مصنع التعبئة والتغليف والتبخير (3,200 م²)","hex":"#EE6A2C","desc":"80م × 40م | تنظيف وفرز وتبخير وتعبئة التمور والفواكه.","coords":[[26.112396,44.031305],[26.112387,44.032105],[26.112026,44.0321],[26.112035,44.0313],[26.112396,44.031305]]},{"name":"الدارك ستور – الميل الأخير B2C (1,200 م²)","hex":"#1a1a1a","desc":"30م × 40م | جبهة شمالية منفصلة لفانات التوصيل السريع.","coords":[[26.112929,44.032112],[26.112926,44.032412],[26.112565,44.032407],[26.112568,44.032107],[26.112929,44.032112]]},{"name":"صالة خدمات القيمة المضافة VAS (1,350 م²)","hex":"#9a9a9a","desc":"30م × 45م | إعادة تغليف وملصقات وباركود.","coords":[[26.112568,44.032107],[26.112565,44.032407],[26.112158,44.032402],[26.112162,44.032102],[26.112568,44.032107]]},{"name":"الإدارة ونقاط استلام العملاء (450 م²)","hex":"#9a9a9a","desc":"30م × 15م | مكاتب مجموعة السليمان ونقاط استلام B2C.","coords":[[26.112162,44.032102],[26.112158,44.032402],[26.112023,44.0324],[26.112026,44.0321],[26.112162,44.032102]]}],"gates":{"b2b":[26.113035,44.030593],"b2c":[26.113017,44.032273]}};
+
+      const map = L.map('earthMap', { scrollWheelZoom: true }).setView([26.1122, 44.0319], 16);
+
+      const baseLayers = {
+        hybrid: L.tileLayer('https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}', { maxZoom: 20, attribution: 'Google Satellite + Streets' }),
+        roads: L.tileLayer('https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', { maxZoom: 20, attribution: 'Google Maps Streets' }),
+        sat: L.tileLayer('https://mt1.google.com/vt/lyrs=s&x={x}&y={y}&z={z}', { maxZoom: 20, attribution: 'Google Satellite' }),
+        osm: L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' })
+      };
+      let activeBase = baseLayers.hybrid.addTo(map);
+
+      const parcelGroup = L.layerGroup().addTo(map);
+      mapData.parcels.forEach(p => {
+        L.polygon(p.coords, { color: '#ffffff', weight: 2, fillColor: '#ffffff', fillOpacity: 0.22 })
+          .bindPopup(`<div dir="rtl"><strong>${p.name}</strong><br/>حدود أصلية من ملف الغذائية.kml</div>`)
+          .addTo(parcelGroup);
+      });
+
+      const roadGroup = L.layerGroup().addTo(map);
+      mapData.roads.forEach(r => {
+        L.polygon(r.coords, { color: '#ffffff', weight: 1.5, dashArray: '6,4', fillColor: '#ffffff', fillOpacity: 0.45 })
+          .bindPopup(`<div dir="rtl"><strong>${r.name}</strong></div>`)
+          .addTo(roadGroup);
+      });
+
+      const optionGroup = L.layerGroup().addTo(map);
+      const zonesGroup = L.layerGroup().addTo(map);
+      mapData.zones.forEach(z => {
+        L.polygon(z.coords, { color: '#ffffff', weight: 1.2, fillColor: z.hex, fillOpacity: 0.65 })
+          .bindPopup(`<div dir="rtl"><strong>${z.name}</strong><br/>${z.desc}</div>`)
+          .addTo(zonesGroup);
+      });
+
+      const gatesGroup = L.layerGroup().addTo(map);
+      L.circleMarker(mapData.gates.b2b, { radius: 8, color: '#fff', weight: 2, fillColor: '#EE6A2C', fillOpacity: 1 })
+        .bindPopup('<div dir="rtl"><strong>بوابة الشاحنات الثقيلة وميزان B2B (غربًا)</strong></div>').addTo(gatesGroup);
+      L.circleMarker(mapData.gates.b2c, { radius: 8, color: '#fff', weight: 2, fillColor: '#1a1a1a', fillOpacity: 1 })
+        .bindPopup('<div dir="rtl"><strong>بوابة الميل الأخير B2C ونقاط الاستلام (شمالًا)</strong></div>').addTo(gatesGroup);
+
+      window.syncEarthOption = function (key) {
+        optionGroup.clearLayers();
+        const opt = mapData.options[key];
+        if (!opt) return;
+        L.polygon(opt.plot, { color: opt.color, weight: 3, fillColor: opt.color, fillOpacity: 0.18 })
+          .bindPopup(`<div dir="rtl"><strong>قطعة FLOW المقترحة – الخيار ${key} (24,000 م²)</strong></div>`).addTo(optionGroup);
+        if (opt.bldg && key !== 'A') {
+          L.polygon(opt.bldg, { color: '#fff', weight: 1.5, fillColor: opt.color, fillOpacity: 0.45 })
+            .bindPopup(`<div dir="rtl"><strong>المبنى الإنشائي المقترح (16,000 م²)</strong></div>`).addTo(optionGroup);
+        }
+        const showA = key === 'A';
+        if (showA && document.querySelector('#mapLayerToggles [data-mlayer="zones"]').classList.contains('active')) map.addLayer(zonesGroup);
+        else map.removeLayer(zonesGroup);
+        if (showA && document.querySelector('#mapLayerToggles [data-mlayer="gates"]').classList.contains('active')) map.addLayer(gatesGroup);
+        else map.removeLayer(gatesGroup);
+      };
+      window.syncEarthOption('A');
+
+      const layerMap = { parcels: parcelGroup, roads: roadGroup, zones: zonesGroup, gates: gatesGroup };
+      document.querySelectorAll('#mapBaseTabs .chip').forEach(ch => {
+        ch.addEventListener('click', () => {
+          document.querySelectorAll('#mapBaseTabs .chip').forEach(c => c.classList.remove('active'));
+          ch.classList.add('active');
+          map.removeLayer(activeBase);
+          activeBase = baseLayers[ch.dataset.base].addTo(map);
+        });
+      });
+      document.querySelectorAll('#mapLayerToggles .chip').forEach(ch => {
+        ch.addEventListener('click', () => {
+          ch.classList.toggle('active');
+          const grp = layerMap[ch.dataset.mlayer];
+          if (ch.classList.contains('active')) map.addLayer(grp);
+          else map.removeLayer(grp);
+        });
+      });
+
+      // Fit to full Food City bounds with gentle padding
+      map.fitBounds(L.latLngBounds(mapData.parcels.flatMap(p => p.coords)), { padding: [24, 24] });
+    })();
+
+    // ---------- Interactive True-to-Scale Block Layout (160m x 100m = 16,000 m²) ----------
+    const zones = [
+      { id: 'z-trade', x: 32, y: 12, w: 50, h: 52, area: 2600, color: '#9a9a9a', label: 'منصة تداول التمور\nوالفواكه والخضار', dims: '50م × 52م', tag: 'تداول B2B', desc: 'ملاصقة مباشرة لأرصفة الاستلام الغربية لاستقبال شحنات حراج التمور والمزارع والموردين بسرعة.', bullets: ['مساحة: 2,600 م² (16.25% من المبنى)', 'اتصال مباشر بمختبر الجودة ومصنع التعبئة والثلاجات', '5 أرصفة استلام وتفريغ للشاحنات الثقيلة'] },
+      { id: 'z-cross', x: 32, y: 64, w: 50, h: 40, area: 2000, color: '#9a9a9a', label: 'العبور السريع\nوأنفاق التجميد', dims: '50م × 40م', tag: 'Cross-Dock + Blast', desc: 'منطقة عبور سريع للشحنات العاجلة وأنفاق تجميد صدمي (-30° إلى -40°م) ملاصقة لثلاجات التجميد.', bullets: ['مساحة: 2,000 م² (12.5% من المبنى)', '4 أرصفة شحن سريع B2B على الواجهة الغربية', 'نقل فوري من أنفاق التجميد إلى الثلاجات دون كسر سلسلة التبريد'] },
+      { id: 'z-lab', x: 32, y: 104, w: 50, h: 8, area: 400, color: '#9a9a9a', label: 'مختبر الجودة وفحص العينات', dims: '50م × 8م', tag: 'سلامة الغذاء', desc: 'مختبر فحص ومطابقة جودة المنتجات عند الاستلام وقبل الشحن وفق اشتراطات هيئة الغذاء والدواء.', bullets: ['مساحة: 400 م² (2.5% من المبنى)', 'موقع استراتيجي عند بوابة الاستلام والعبور السريع'] },
+      { id: 'z-cold', x: 82, y: 12, w: 80, h: 60, area: 4800, color: '#8a8a8a', label: 'ثلاجات التبريد والتجميد\n(Chilled & Frozen)', dims: '80م × 60م', tag: 'قلب سلسلة التبريد', desc: 'النواة الحرارية المعزولة بالمركز، تضم غرف تبريد (+0° إلى +10°م) وغرف تجميد (-18°م فأقل).', bullets: ['مساحة: 4,800 م² (30.0% من المبنى)', 'تقسيم مرن لغرف مستقلة لمنع تداخل الروائح واستيعاب ذروة التمور', 'ارتباط مباشر بجميع الأنشطة الأربعة المحيطة'] },
+      { id: 'z-pack', x: 82, y: 72, w: 80, h: 40, area: 3200, color: '#EE6A2C', label: 'مصنع التعبئة والتغليف الغذائي\n(تنظيف • فرز • تبخير • تعبئة)', dims: '80م × 40م', tag: 'الإنتاج الغذائي', desc: 'صالة إنتاجية غذائية مغلقة لخطوط التنظيف والفرز والتبخير والتعبئة للتمور والفواكه.', bullets: ['مساحة: 3,200 م² (20.0% من المبنى)', 'مسار نظيف أحادي الاتجاه (من الخام غربًا إلى المعبأ شرقًا)', 'غرف تبخير معزولة ومتصلة مباشرة بالثلاجات وخدمات VAS'] },
+      { id: 'z-dark', x: 162, y: 12, w: 30, h: 40, area: 1200, color: '#1a1a1a', label: 'الدارك ستور\n(الميل الأخير B2C)', dims: '30م × 40م', tag: 'تجارة إلكترونية', desc: 'ملاصق مباشرة للجبهة الشمالية لفانات التوصيل السريع ومنفصل كليًا عن الشاحنات الثقيلة.', bullets: ['مساحة: 1,200 م² (7.5% من المبنى)', 'تغذية فورية من ثلاجات التبريد وصالة القيمة المضافة', 'سرعة تجهيز وتسليم عالية لطلبات المستهلكين'] },
+      { id: 'z-vas', x: 162, y: 52, w: 30, h: 45, area: 1350, color: '#9a9a9a', label: 'صالة خدمات\nالقيمة المضافة (VAS)', dims: '30م × 45م', tag: 'قيمة مضافة', desc: 'إعادة التغليف، وضع الملصقات والباركود، وتجهيز عبوات التجزئة والتصدير.', bullets: ['مساحة: 1,350 م² (8.44% من المبنى)', 'تربط مباشرة بين مصنع التعبئة والدارك ستور ونقاط الاستلام'] },
+      { id: 'z-admin', x: 162, y: 97, w: 30, h: 15, area: 450, color: '#9a9a9a', label: 'الإدارة ونقاط استلام العملاء', dims: '30م × 15م', tag: 'إدارة وعملاء', desc: 'مكاتب إدارة مجموعة السليمان، استقبال التجار، ونقاط استلام العملاء المباشرة.', bullets: ['مساحة: 450 م² (2.81% من المبنى)', 'واجهة شرقية مباشرة على المحور الداخلي (25 م)'] }
+    ];
+
+    const zonesGroup = document.getElementById('buildingZones');
+    zones.forEach(z => {
+      const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+      g.setAttribute('class', 'mm-node');
+      g.dataset.zid = z.id;
+      const lines = z.label.split('\n');
+      const cx = z.x + z.w / 2;
+      const cy = z.y + z.h / 2;
+      g.innerHTML = `
+        <rect x="${z.x}" y="${z.y}" width="${z.w}" height="${z.h}" fill="#f4f4f4" stroke="#58585a" stroke-width="0.35"/>
+        <text x="${cx}" y="${lines.length > 1 ? cy - 2.2 : cy + 0.8}" text-anchor="middle" fill="#1a1a1a" font-size="${z.h < 12 ? 3.2 : 4.2}" font-weight="700">${lines[0]}</text>
+        ${lines[1] ? `<text x="${cx}" y="${cy + 2.8}" text-anchor="middle" fill="#1a1a1a" font-size="3.6" font-weight="600">${lines[1]}</text>` : ''}
+        <text x="${cx}" y="${lines.length > 1 ? cy + 7.5 : cy + 4.2}" text-anchor="middle" fill="#737373" font-size="${z.h < 12 ? 2.6 : 3.3}">${z.area.toLocaleString('ar-SA')} م² (${z.dims})</text>
+      `;
+      g.addEventListener('click', () => {
+        zonesGroup.querySelectorAll('.mm-node').forEach(n => n.classList.remove('selected'));
+        g.classList.add('selected');
+        document.getElementById('zTag').textContent = z.tag;
+        document.getElementById('zTitle').textContent = z.label.replace('\n', ' ') + ' — ' + z.area.toLocaleString('ar-SA') + ' م²';
+        document.getElementById('zDesc').textContent = z.desc;
+        const ul = document.getElementById('zBullets');
+        ul.innerHTML = '';
+        z.bullets.forEach(b => {
+          const li = document.createElement('li');
+          li.textContent = b;
+          ul.appendChild(li);
+        });
+      });
+      zonesGroup.appendChild(g);
+    });
+
+    // Layer Toggles
+    document.querySelectorAll('#layerToggles .chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        chip.classList.toggle('active');
+        const el = document.getElementById('layer-' + chip.dataset.layer);
+        if (el) el.style.display = chip.classList.contains('active') ? '' : 'none';
+      });
+    });
+
+    // Minimal AutoCAD R12 DXF Exporter (Exact Meters: Plot 200x120 + Building 160x100 + All Zones)
+    document.getElementById('exportDxfBtn').addEventListener('click', () => {
+      const lines = ['0', 'SECTION', '2', 'ENTITIES'];
+      function addRect(layer, x, y, w, h, color) {
+        // Flip Y for CAD Cartesian (North = +Y)
+        const y1 = 120 - (y + h), y2 = 120 - y;
+        const pts = [[x, y1], [x + w, y1], [x + w, y2], [x, y2], [x, y1]];
+        for (let i = 0; i < 4; i++) {
+          lines.push('0', 'LINE', '8', layer, '62', String(color),
+            '10', pts[i][0].toFixed(2), '20', pts[i][1].toFixed(2), '30', '0',
+            '11', pts[i + 1][0].toFixed(2), '21', pts[i + 1][1].toFixed(2), '31', '0');
+        }
+      }
+      addRect('PLOT_24000M2', 0, 0, 200, 120, 30);
+      addRect('BUILDING_16000M2', 32, 12, 160, 100, 7);
+      zones.forEach((z, idx) => addRect('ZONE_' + (idx + 1) + '_' + z.area + 'M2', z.x, z.y, z.w, z.h, (idx % 6) + 1));
+      lines.push('0', 'ENDSEC', '0', 'EOF');
+      const blob = new Blob([lines.join('\r\n')], { type: 'application/dxf' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'FLOW_Fulfillment_Center_Concept_Block_Layout_24000m2.dxf';
+      a.click();
+      URL.revokeObjectURL(a.href);
+    });
+  </script>
+</body>
+</html>

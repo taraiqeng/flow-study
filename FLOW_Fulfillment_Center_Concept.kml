@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>FLOW Fulfillment Center – التصور المبدئي على أرض المدينة الغذائية بعنيزة</name>
+    <description><![CDATA[<div dir="rtl">
+      <strong>شركة طرائق للاستشارات الهندسية</strong><br/>
+      RFP: FLOW-FC-RFP-001 | مجموعة السليمان (ASG)<br/>
+      إجمالي أرض المدينة الغذائية: 349,030 م² | قطعة المشروع المقترحة: 24,000 م² (200م × 120م) | المبنى: 16,000 م² (160م × 100م)
+    </div>]]></description>
+    <LookAt>
+      <longitude>44.0319</longitude>
+      <latitude>26.1122</latitude>
+      <altitude>0</altitude>
+      <range>1150</range>
+      <tilt>42</tilt>
+      <heading>0</heading>
+    </LookAt>
+
+    <Folder>
+      <name>1. قطع المدينة الغذائية (الحدود الأصلية – 349,030 م²)</name>
+      <Placemark>
+        <name>القطعة 1 (الغربية الجنوبية – 171,355 م²)</name>
+        <Style><LineStyle><color>ffffffff</color><width>2.5</width></LineStyle><PolyStyle><color>334f4d4d</color></PolyStyle></Style>
+        <Polygon><tessellate>1</tessellate><outerBoundaryIs><LinearRing><coordinates>44.028396,26.110141,0 44.028302,26.110146,0 44.028210,26.110157,0 44.028118,26.110175,0 44.028029,26.110199,0 44.027941,26.110229,0 44.027857,26.110265,0 44.027776,26.110307,0 44.027698,26.110355,0 44.027626,26.110408,0 44.027558,26.110466,0 44.027495,26.110528,0 44.027437,26.110595,0 44.027386,26.110665,0 44.027341,26.110739,0 44.027302,26.110816,0 44.027270,26.110896,0 44.027245,26.110977,0 44.027228,26.111060,0 44.027217,26.111144,0 44.027214,26.111228,0 44.027218,26.111312,0 44.027377,26.113087,0 44.027431,26.113131,0 44.032514,26.113078,0 44.032564,26.113032,0 44.032525,26.110300,0 44.032523,26.110131,0 44.032472,26.110087,0 44.032367,26.110088,0 44.028396,26.110141,0</coordinates></LinearRing></outerBoundaryIs></Polygon>
+      </Placemark>
+      <Placemark>
+        <name>القطعة 2 (الشمالية – 47,067 م²)</name>
+        <Style><LineStyle><color>ffffffff</color><width>2.5</width></LineStyle><PolyStyle><color>334f4d4d</color></PolyStyle></Style>
+        <Polygon><tessellate>1</tessellate><outerBoundaryIs><LinearRing><coordinates>44.027500,26.114455,0 44.027554,26.114494,0 44.028074,26.114431,0 44.032527,26.113915,0 44.032576,26.113864,0 44.032569,26.113393,0 44.032518,26.113349,0 44.027456,26.113402,0 44.027410,26.113447,0 44.027500,26.114455,0</coordinates></LinearRing></outerBoundaryIs></Polygon>
+      </Placemark>
+      <Placemark>
+        <name>القطعة 3 (الشرقية – 130,608 م²)</name>
+        <Style><LineStyle><color>ffffffff</color><width>2.5</width></LineStyle><PolyStyle><color>334f4d4d</color></PolyStyle></Style>
+        <Polygon><tessellate>1</tessellate><outerBoundaryIs><LinearRing><coordinates>44.032872,26.110085,0 44.033309,26.110089,0 44.033746,26.110098,0 44.034183,26.110114,0 44.034619,26.110135,0 44.035055,26.110162,0 44.035491,26.110195,0 44.035901,26.110229,0 44.035977,26.110238,0 44.036051,26.110255,0 44.036124,26.110279,0 44.036193,26.110309,0 44.036258,26.110345,0 44.036319,26.110388,0 44.036375,26.110435,0 44.036426,26.110488,0 44.036469,26.110545,0 44.036507,26.110606,0 44.036537,26.110670,0 44.036560,26.110736,0 44.036575,26.110804,0 44.036582,26.110873,0 44.036581,26.110943,0 44.036573,26.111012,0 44.036557,26.111080,0 44.036156,26.112419,0 44.036121,26.112523,0 44.036078,26.112626,0 44.036028,26.112725,0 44.035972,26.112822,0 44.035908,26.112915,0 44.035838,26.113005,0 44.035762,26.113090,0 44.035680,26.113170,0 44.035593,26.113246,0 44.035500,26.113317,0 44.035403,26.113382,0 44.035301,26.113441,0 44.035195,26.113495,0 44.035086,26.113542,0 44.034973,26.113583,0 44.034858,26.113617,0 44.034741,26.113644,0 44.034622,26.113665,0 44.034384,26.113699,0 44.034079,26.113736,0 44.033335,26.113821,0 44.032925,26.113868,0 44.032875,26.113829,0 44.032865,26.113122,0 44.032825,26.110296,0 44.032823,26.110130,0 44.032872,26.110085,0</coordinates></LinearRing></outerBoundaryIs></Polygon>
+      </Placemark>
+    </Folder>
+
+    <Folder>
+      <name>2. المحاور والطرق الداخلية (~25 متر)</name>
+      <Placemark>
+        <name>محور طريق داخلي شرق–غرب (عرض ~25 م)</name>
+        <Style><LineStyle><color>ff24c6f1</color><width>2</width></LineStyle><PolyStyle><color>55383838</color></PolyStyle></Style>
+        <Polygon><tessellate>1</tessellate><outerBoundaryIs><LinearRing><coordinates>44.027250,26.113390,0 44.032700,26.113340,0 44.032700,26.113090,0 44.027250,26.113140,0 44.027250,26.113390,0</coordinates></LinearRing></outerBoundaryIs></Polygon>
+      </Placemark>
+      <Placemark>
+        <name>محور طريق داخلي شمال–جنوب (عرض ~25 م)</name>
+        <Style><LineStyle><color>ff24c6f1</color><width>2</width></LineStyle><PolyStyle><color>55383838</color></PolyStyle></Style>
+        <Polygon><tessellate>1</tessellate><outerBoundaryIs><LinearRing><coordinates>44.032530,26.113860,0 44.032870,26.113860,0 44.032830,26.110050,0 44.032510,26.110050,0 44.032530,26.113860,0</coordinates></LinearRing></outerBoundaryIs></Polygon>
+      </Placemark>
+    </Folder>
+
+    <Folder>
+      <name>3. الخيار أ (الموصى به) – قطعة 24,000 م² ومبنى 16,000 م²</name>
+      <Placemark>
+        <name>حدود قطعة FLOW المقترحة – الخيار أ (200م × 120م = 24,000 م²)</name>
+        <Style><LineStyle><color>ff245af1</color><width>3.5</width></LineStyle><PolyStyle><color>44245af1</color></PolyStyle></Style>
+        <Polygon><tessellate>1</tessellate><outerBoundaryIs><LinearRing><coordinates>44.030493,26.113054,0 44.032493,26.113033,0 44.032479,26.111950,0 44.030479,26.111971,0 44.030493,26.113054,0</coordinates></LinearRing></outerBoundaryIs></Polygon>
+      </Placemark>
+      <Placemark>
+        <name>حدود المبنى الإنشائي (160م × 100م = 16,000 م²)</name>
+        <Style><LineStyle><color>ffffffff</color><width>2</width></LineStyle><PolyStyle><color>22ffffff</color></PolyStyle></Style>
+        <Polygon><tessellate>1</tessellate><outerBoundaryIs><LinearRing><coordinates>44.030811,26.112942,0 44.032412,26.112926,0 44.032400,26.112023,0 44.030800,26.112040,0 44.030811,26.112942,0</coordinates></LinearRing></outerBoundaryIs></Polygon>
+      </Placemark>
+      <Placemark>
+        <name>بوابة الشاحنات الثقيلة وميزان B2B (غربًا)</name>
+        <Style><IconStyle><color>ff245af1</color><scale>1.1</scale></IconStyle></Style>
+        <Point><coordinates>44.030593,26.113035,0</coordinates></Point>
+      </Placemark>
+      <Placemark>
+        <name>بوابة الميل الأخير B2C ونقاط الاستلام (شمالًا)</name>
+        <Style><IconStyle><color>ff9cbc1a</color><scale>1.1</scale></IconStyle></Style>
+        <Point><coordinates>44.032273,26.113017,0</coordinates></Point>
+      </Placemark>
+      <Placemark>
+        <name>منصة تداول التمور والفواكه والخضروات (2,600 م²)</name>
+        <description><![CDATA[<div dir="rtl"><strong>منصة تداول التمور والفواكه والخضروات (2,600 م²)</strong><br/>50م × 52م | ملاصقة لأرصفة الاستلام الغربية وحراج التمور.</div>]]></description>
+        <Style>
+          <LineStyle><color>ffffffff</color><width>1.5</width></LineStyle>
+          <PolyStyle><color>cc71cc2e</color></PolyStyle>
+        </Style>
+        <Polygon><tessellate>1</tessellate><outerBoundaryIs><LinearRing><coordinates>44.030811,26.112942,0 44.031312,26.112937,0 44.031306,26.112468,0 44.030805,26.112473,0 44.030811,26.112942,0</coordinates></LinearRing></outerBoundaryIs></Polygon>
+      </Placemark>
+      <Placemark>
+        <name>العبور السريع وأنفاق التجميد (2,000 م²)</name>
+        <description><![CDATA[<div dir="rtl"><strong>العبور السريع وأنفاق التجميد (2,000 م²)</strong><br/>50م × 40م | Cross-Docking + أنفاق تجميد صدمي.</div>]]></description>
+        <Style>
+          <LineStyle><color>ffffffff</color><width>1.5</width></LineStyle>
+          <PolyStyle><color>ccb6599b</color></PolyStyle>
+        </Style>
+        <Polygon><tessellate>1</tessellate><outerBoundaryIs><LinearRing><coordinates>44.030805,26.112473,0 44.031306,26.112468,0 44.031301,26.112107,0 44.030801,26.112112,0 44.030805,26.112473,0</coordinates></LinearRing></outerBoundaryIs></Polygon>
+      </Placemark>
+      <Placemark>
+        <name>مختبر الجودة وفحص العينات (400 م²)</name>
+        <description><![CDATA[<div dir="rtl"><strong>مختبر الجودة وفحص العينات (400 م²)</strong><br/>50م × 8م | فحص الجودة عند الاستلام وقبل الشحن.</div>]]></description>
+        <Style>
+          <LineStyle><color>ffffffff</color><width>1.5</width></LineStyle>
+          <PolyStyle><color>cca6a595</color></PolyStyle>
+        </Style>
+        <Polygon><tessellate>1</tessellate><outerBoundaryIs><LinearRing><coordinates>44.030801,26.112112,0 44.031301,26.112107,0 44.031300,26.112035,0 44.030800,26.112040,0 44.030801,26.112112,0</coordinates></LinearRing></outerBoundaryIs></Polygon>
+      </Placemark>
+      <Placemark>
+        <name>ثلاجات التبريد والتجميد (4,800 م²)</name>
+        <description><![CDATA[<div dir="rtl"><strong>ثلاجات التبريد والتجميد (4,800 م²)</strong><br/>80م × 60م | النواة الحرارية المبردة والمجمدة.</div>]]></description>
+        <Style>
+          <LineStyle><color>ffffffff</color><width>1.5</width></LineStyle>
+          <PolyStyle><color>ccdb9834</color></PolyStyle>
+        </Style>
+        <Polygon><tessellate>1</tessellate><outerBoundaryIs><LinearRing><coordinates>44.031312,26.112937,0 44.032112,26.112929,0 44.032105,26.112387,0 44.031305,26.112396,0 44.031312,26.112937,0</coordinates></LinearRing></outerBoundaryIs></Polygon>
+      </Placemark>
+      <Placemark>
+        <name>مصنع التعبئة والتغليف والتبخير (3,200 م²)</name>
+        <description><![CDATA[<div dir="rtl"><strong>مصنع التعبئة والتغليف والتبخير (3,200 م²)</strong><br/>80م × 40م | تنظيف وفرز وتبخير وتعبئة التمور والفواكه.</div>]]></description>
+        <Style>
+          <LineStyle><color>ffffffff</color><width>1.5</width></LineStyle>
+          <PolyStyle><color>cc245af1</color></PolyStyle>
+        </Style>
+        <Polygon><tessellate>1</tessellate><outerBoundaryIs><LinearRing><coordinates>44.031305,26.112396,0 44.032105,26.112387,0 44.032100,26.112026,0 44.031300,26.112035,0 44.031305,26.112396,0</coordinates></LinearRing></outerBoundaryIs></Polygon>
+      </Placemark>
+      <Placemark>
+        <name>الدارك ستور – الميل الأخير B2C (1,200 م²)</name>
+        <description><![CDATA[<div dir="rtl"><strong>الدارك ستور – الميل الأخير B2C (1,200 م²)</strong><br/>30م × 40م | جبهة شمالية منفصلة لفانات التوصيل السريع.</div>]]></description>
+        <Style>
+          <LineStyle><color>ffffffff</color><width>1.5</width></LineStyle>
+          <PolyStyle><color>cc9cbc1a</color></PolyStyle>
+        </Style>
+        <Polygon><tessellate>1</tessellate><outerBoundaryIs><LinearRing><coordinates>44.032112,26.112929,0 44.032412,26.112926,0 44.032407,26.112565,0 44.032107,26.112568,0 44.032112,26.112929,0</coordinates></LinearRing></outerBoundaryIs></Polygon>
+      </Placemark>
+      <Placemark>
+        <name>صالة خدمات القيمة المضافة VAS (1,350 م²)</name>
+        <description><![CDATA[<div dir="rtl"><strong>صالة خدمات القيمة المضافة VAS (1,350 م²)</strong><br/>30م × 45م | إعادة تغليف وملصقات وباركود.</div>]]></description>
+        <Style>
+          <LineStyle><color>ffffffff</color><width>1.5</width></LineStyle>
+          <PolyStyle><color>cc129cf3</color></PolyStyle>
+        </Style>
+        <Polygon><tessellate>1</tessellate><outerBoundaryIs><LinearRing><coordinates>44.032107,26.112568,0 44.032407,26.112565,0 44.032402,26.112158,0 44.032102,26.112162,0 44.032107,26.112568,0</coordinates></LinearRing></outerBoundaryIs></Polygon>
+      </Placemark>
+      <Placemark>
+        <name>الإدارة ونقاط استلام العملاء (450 م²)</name>
+        <description><![CDATA[<div dir="rtl"><strong>الإدارة ونقاط استلام العملاء (450 م²)</strong><br/>30م × 15م | مكاتب مجموعة السليمان ونقاط استلام B2C.</div>]]></description>
+        <Style>
+          <LineStyle><color>ffffffff</color><width>1.5</width></LineStyle>
+          <PolyStyle><color>cc8d8c7f</color></PolyStyle>
+        </Style>
+        <Polygon><tessellate>1</tessellate><outerBoundaryIs><LinearRing><coordinates>44.032102,26.112162,0 44.032402,26.112158,0 44.032400,26.112023,0 44.032100,26.112026,0 44.032102,26.112162,0</coordinates></LinearRing></outerBoundaryIs></Polygon>
+      </Placemark>
+    </Folder>
+
+    <Folder>
+      <name>4. بدائل التموضع الأخرى (مخفية افتراضيًا)</name>
+      <Placemark>
+        <name>الخيار ب – الواجهة الغربية للقطعة 3 (24,000 م²)</name>
+        <visibility>0</visibility>
+        <Style><LineStyle><color>ffdb9834</color><width>3</width></LineStyle><PolyStyle><color>44db9834</color></PolyStyle></Style>
+        <Polygon><tessellate>1</tessellate><outerBoundaryIs><LinearRing><coordinates>44.032937,26.112489,0 44.034938,26.112468,0 44.034924,26.111385,0 44.032923,26.111406,0 44.032937,26.112489,0</coordinates></LinearRing></outerBoundaryIs></Polygon>
+      </Placemark>
+      <Placemark>
+        <name>الخيار ب – المبنى (16,000 م²)</name>
+        <visibility>0</visibility>
+        <Style><LineStyle><color>ffffffff</color><width>1.5</width></LineStyle><PolyStyle><color>55db9834</color></PolyStyle></Style>
+        <Polygon><tessellate>1</tessellate><outerBoundaryIs><LinearRing><coordinates>44.033256,26.112378,0 44.034856,26.112361,0 44.034845,26.111458,0 44.033244,26.111475,0 44.033256,26.112378,0</coordinates></LinearRing></outerBoundaryIs></Polygon>
+      </Placemark>
+      <Placemark>
+        <name>الخيار ج – الشريط الغربي للقطعة 2 (~24,000 م²)</name>
+        <visibility>0</visibility>
+        <Style><LineStyle><color>ff71cc2e</color><width>3</width></LineStyle><PolyStyle><color>4471cc2e</color></PolyStyle></Style>
+        <Polygon><tessellate>1</tessellate><outerBoundaryIs><LinearRing><coordinates>44.027550,26.114440,0 44.030050,26.114170,0 44.030050,26.113380,0 44.027460,26.113430,0 44.027550,26.114440,0</coordinates></LinearRing></outerBoundaryIs></Polygon>
+      </Placemark>
+    </Folder>
+  </Document>
+</kml>
